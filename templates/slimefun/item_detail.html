@@ -1,0 +1,346 @@
+{% load static %}
+{% load jalali %}
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_standard" name="shell-type">
+  <title>{{item.name}}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="{% static "style/item_detail.css" %}">
+  <link rel="stylesheet" href="{% static "style/font.css" %}">
+  <link rel="icon" href="{{item.icon.url}}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="{% url 'home' %}">
+        <div class="logo-badge">
+          <span class="logo-dot"></span>
+            <span class="logo-text">اسلایم فان</span>
+            <span class="logo-version">SFv4</span>
+          </div>
+        </a>
+        <nav class="main-nav">
+          <a class="nav-link active" data-path="blog-and-articles" href="{% url 'blog_list' %}">وبلاگ و مقالات</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="search-box">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input class="search-input" placeholder="جستجو آیتم..." type="text">
+          <span class="search-hotkey">TAB</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="main-wrapper">
+      <div class="page-backdrop">
+        <div class="glow-tertiary"></div>
+        <div class="glow-primary"></div>
+
+        <div class="page-container">
+          <!-- Breadcrumb -->
+          <nav aria-label="مسیر راهنما" class="breadcrumb">
+            <div class="breadcrumb-inner">
+              <a class="breadcrumb-link" href="{% url 'home' %}">
+                <span class="material-symbols-outlined">home</span>خانه</a>
+              <span class="breadcrumb-sep">/</span>            
+              <span class="breadcrumb-current">{{item.persian_name}}</span>
+            </div>
+          </nav>
+
+          <!-- Hero / Item Header -->
+          <section class="item-hero">
+            <div class="item-hero-inner">
+              <div class="item-hero-left">
+                <div class="item-slot">
+                  <div class="item-slot-inner">
+                    {% if item.icon %}
+                          <img src="{{ item.icon.url }}"alt="{{ item.name }}"class="craft-item-icon">
+                        {% else %}
+                          <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
+                      {% endif %}
+                    {% comment %} <span class="material-symbols-outlined">inventory_2</span> {% endcomment %}
+                  </div>
+                </div>
+                <div class="item-titles">
+                  <div class="item-english">
+                    <span class="item-english-label">ENGLISH:</span>
+                    <span class="item-english-name">{{item.name}}</span>
+                  </div>
+                  <h1 class="item-persian-title">{{item.persian_name}}</h1>
+                </div>
+              </div>
+              <div class="item-badges">
+                <div class="item-badge">
+                  <span class="material-symbols-outlined icon-tertiary">category</span>
+                  <span class="item-badge-label">دسته‌بندی:</span>
+                  <span class="item-badge-value tertiary">{{item.category.name}}</span>
+                </div>
+                <div class="item-badge">
+                  <span class="material-symbols-outlined icon-primary">bolt</span>
+                  <span class="item-badge-label">برقی:</span>
+                  <span class="item-badge-value primary">{% if item.is_electric %}بله{% else %}خیر{% endif%}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Content Grid -->
+          <section class="content-section">
+            <div class="content-grid">
+              <!-- Main Article -->
+              <div class="article-column">
+                <div class="article-header">
+                  <div class="article-meta-row">
+                    <span class="article-label">ITEM DOCUMENTATION &amp; GUIDE</span>
+                    <div class="article-meta">
+                      <span>نویسنده: <strong>{{item.created_by.username}}</strong></span>
+                      <span>•</span>
+                      <span>آخرین بازبینی: <strong>{{item.updated_at|jalali}}</strong></span>
+                    </div>
+                  </div>
+                </div>
+
+                <article class="article-body">
+                  {{item.description|safe}}
+                </article>
+              </div>
+
+              <!-- Sidebar -->
+              <aside class="sidebar">
+                {% if item.is_electric %}
+                <!-- Energy Stats -->
+                <div class="sidebar-card">
+                  <div class="sidebar-card-header">
+                    <div class="sidebar-card-title-row">
+                      <span class="sidebar-title-bar primary"></span>
+                      <h3 class="sidebar-card-title">مشخصات شبکه انرژی</h3>
+                    </div>
+                    <span class="sidebar-badge primary">ELECTRIC</span>
+                  </div>
+                  <div class="energy-stats">
+                    <div class="energy-row">
+                      <div class="energy-label">
+                        <span class="material-symbols-outlined icon-primary">bolt</span>
+                        <span class="energy-label-text">نرخ تولید & مصرف انرژی:</span>
+                      </div>
+                      <span class="energy-value primary">{% if item.energy %}{{item.energy}}{% else %}-{% endif %}</span>
+                    </div>
+                    <div class="energy-row">
+                      <div class="energy-label">
+                        <span class="material-symbols-outlined icon-tertiary">battery_charging_full</span>
+                        <span class="energy-label-text">ظرفیت بافر داخلی:</span>
+                      </div>
+                      <span class="energy-value tertiary">{% if item.buffer %}{{item.buffer}}{% else %}-{% endif %}</span>
+                    </div>
+                    <div class="energy-row">
+                      <div class="energy-label">
+                        <span class="material-symbols-outlined icon-secondary">light_mode</span>
+                        <span class="energy-label-text">ظرفیت:</span>
+                      </div>
+                      <span class="energy-value secondary">{% if item.capacity %}{{item.capacity}}{% else %}-{% endif %}</span>
+                    </div>
+                  </div>
+                  {% comment %} <div class="energy-footer">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>قابلیت اتصال مستقیم به رگولاتور انرژی</span>
+                  </div> {% endcomment %}
+                </div>
+                {% endif %}
+
+                {% if enchantments %}
+                <!-- Enchantments -->
+                <div class="sidebar-card">
+                  <div class="sidebar-card-header">
+                    <div class="sidebar-card-title-row">
+                      <span class="sidebar-title-bar secondary"></span>
+                      <h3 class="sidebar-card-title">اینچنت‌ها و قابلیت‌ها</h3>
+                      </div>
+                      <span class="sidebar-badge secondary">ENCHANTS</span>
+                      </div>
+                      <p class="enchants-intro">
+                        روی آیتم‌ها یا ابزارهای مرتبط این قابلیت‌ها فعال است (برای جزئیات ماوس را نگه دارید):
+                        </p>
+                        <div class="enchant-list">
+                          {% for enchant in enchantments %}
+                          <div class="enchant-item">
+                            <div class="enchant-row">
+                              <div class="enchant-name">
+                                <span class="material-symbols-outlined">auto_awesome</span>
+                                <span class="enchant-name-text">{{enchant.enchantment.name}}</span>
+                              </div>
+                              <div class="enchant-levels">
+                                <span class="enchant-level">Level {{enchant.level}}</span>
+                                <span class="enchant-max">(Max: {{enchant.enchantment.max_level}})</span>
+                              </div>
+                            </div>
+                            <div class="enchant-tooltip">
+                              <div class="enchant-tooltip-header">
+                                <span class="enchant-tooltip-name">{{enchant.enchantment.name}} {{enchant.level}}</span>
+                                <span class="enchant-tooltip-max">مکس لول: {{enchant.enchantment.max_level}}</span>
+                              </div>
+                              <p class="enchant-tooltip-desc">{{enchant.enchantment.description}}</p>
+                              {% comment %} <div class="enchant-tooltip-bonus">+100% دوام موثر</div> {% endcomment %}
+                            </div>
+                          </div>
+                          {% endfor %}
+                              {% endif %}
+                            </aside>
+                          </div>
+                                                          
+          <!-- Crafting Recipe Section -->
+          {% if recipes %}
+          <section class="crafting-section">
+            <div class="crafting-header">
+              <div class="crafting-title-row">
+                <span class="crafting-title-bar"></span>
+                <h3 class="crafting-title">دستور ساخت و فرمول کرفتینگ (Crafting Recipe)</h3>
+              </div>
+              {% if item.crafting_station %}
+              <div class="crafting-device">
+                <span class="material-symbols-outlined">build_circle</span>
+                <span class="crafting-device-label">دستگاه مورد نیاز:</span>
+                <span class="crafting-device-name">{{item.crafting_station.name}}</span>
+              </div>
+              {% endif %}
+            </div>
+            
+            <div class="crafting-frame">
+              <div class="crafting-layout">
+                <!-- 3x3 Grid -->
+                <div class="craft-grid-wrapper">
+                  <div class="craft-grid">
+                    <!-- Slot 1 -->
+                    {% for slot_num in '123456789' %}
+                    <div class="craft-slot">
+                      {% for r in recipes  %}
+                        {% if r.slot == forloop.parentloop.counter %}
+                        {% if r.ingredient.description %}
+                            <a href="{% url 'item_detail' r.ingredient.slug %}" class="craft-item-link">
+                        {% else %}
+                            <div class="craft-item-link">
+                        {% endif %}
+                            {% if r.ingredient.icon %}
+                                  <img src="{{ r.ingredient.icon.url }}"alt="{{ r.ingredient.name }}"class="craft-item-icon">
+                                {% else %}
+                                  <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
+                              {% endif %}
+                              <span class="craft-slot-count">{% if r.count > 1 %}{{r.count}}{% endif %}</span>
+                              <div class="craft-tooltip">
+                                <span class="craft-tooltip-name tertiary ">{{r.ingredient.name}}</span>
+                                <span class="craft-tooltip-desc">{{r.ingredient.persian_name}}</span>
+                                {% if r.ingredient.description %}
+                                <span class="craft-tooltip-desc r_link">اطلاعات بیشتر+</span>
+                                {% endif %}
+                              </div>
+                              {% if r.ingredient.description %}
+                            </a>
+                            {% else %}
+                          </div>
+                          {% endif %}
+                          {% endif %}
+                          {% endfor %}
+                        </div>
+                        {% endfor %}
+                        
+                      </div>
+                    </div>
+                    
+                    <!-- Arrow -->
+                    <div class="craft-arrow">
+                      <span class="material-symbols-outlined">arrow_back</span>
+                      <span class="craft-arrow-label">CRAFT</span>
+                    </div>
+                    
+                    <!-- Output -->
+                    <div class="craft-output">
+                      <div class="craft-output-slot">
+                        {% if item.icon %}
+                              <img src="{{ item.icon.url }}"alt="{{ item.name }}"class="craft-item-icon">
+                            {% else %}
+                              <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
+                          {% endif %}
+                        <span class="craft-output-count">1</span>
+                      </div>
+                </div>
+              </div>
+            </div>
+            {% endif %}
+          </section>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="footer-logo-dot"></span>
+            <span class="footer-logo-text">اسلایم‌ فان</span>
+          </div>
+          <p class="footer-desc">بزرگترین پایگاه آموزشی فارسی‌زبان ماینکرفت و افزونه اسلایم‌فان. راهنمای گام به گام مهندسی، ماشین‌آلات پیشرفته و جادوگری مدرن.</p>
+        </div>
+        <div class="footer-col">
+          <h4>بخش‌های کلیدی</h4>
+          <ul class="footer-links">
+            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
+            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
+            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
+            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>اکستنشن‌ها و ادآن‌ها</h4>
+          <ul class="footer-links">
+            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
+            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
+            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
+            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ارتباط با جامعه</h4>
+          <p class="footer-community-text">به جمع بیش از ۱,۰۰۰ ماین‌کرفتر اسلایم‌فان ایرانی بپیوندید.</p>
+          <div class="footer-social">
+            <div class="social-btn discord">
+              <span>دیسکورد رسمی جامعه</span>
+              <span class="material-symbols-outlined">forum</span>
+            </div>
+            <div class="social-btn github">
+              <span>گیت‌هاب و مستندات باز</span>
+              <span class="material-symbols-outlined">terminal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© ۲۰۲6 آکادمی اسلایم فان ایران. توسعه یافته برای علاقمندان به گیمینگ .</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.querySelector('.search-input');
+    if (!searchInput) return;
+
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const q = searchInput.value.trim();
+            if (q.length === 0) return;
+            window.location.href = `/?q=${encodeURIComponent(q)}`;
+        }
+    });
+});
+</script>
+</body>
+</html>

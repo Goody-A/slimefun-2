@@ -1,0 +1,311 @@
+{% load static %}
+{% load jalali %}
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_standard" name="shell-type">
+  <title>راهنمای جامع اتوماسیون کارگو | اسلایم‌کرفت آکادمی</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">  
+  <link rel="stylesheet" href="{% static "style/blog_detail_style.css" %}">
+  <link rel="stylesheet" href="{% static "style/font.css" %}">
+  <link rel="icon" href="{% static 'images/icon.png' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="{% url 'home' %}">
+        <div class="logo-badge">
+          <span class="logo-dot"></span>
+          <span class="logo-text">اسلایم‌ فان</span>
+          <span class="logo-version">SFv4</span>
+        </div>
+        </a>
+        <nav class="main-nav">
+          <a class="nav-link active" data-path="blog-and-articles" href="{% url 'blog_list' %}">وبلاگ و مقالات</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="search-box">
+            <span class="material-symbols-outlined search-icon">search</span>
+            <input class="search-input" placeholder="جستجو وبلاگ..." type="text">
+            <span class="search-hotkey">TAB</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="main-wrapper">
+      <div class="page-content">
+        <!-- Breadcrumb -->
+        <nav aria-label="مسیر راهنما" class="breadcrumb">
+          <a href="{% url 'home' %}">
+            <span class="material-symbols-outlined">home</span>
+            <span>خانه</span>
+          </a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="{% url 'blog_list' %}">وبلاگ و مقالات</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">{{blog.title}}</span>
+        </nav>
+
+        <!-- Post Header -->
+        <header class="post-header">
+          <h1 class="post-title">{{blog.title}}</h1>
+          <div class="post-meta-bar">
+            <div class="author-block">
+              <div class="author-avatar">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <span class="status-dot"></span>
+              </div>
+              <div class="author-info">
+                <div class="author-name-row">
+                  <span>{{blog.author}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="post-stats">
+              <div class="stat">
+                <span class="material-symbols-outlined">calendar_month</span>
+                <span>{{blog.created_at|jalali}}</span>
+              </div>
+              {% comment %} <div class="stat">
+                <span class="material-symbols-outlined">timer</span>
+                <span>۸ دقیقه مطالعه</span>
+              </div>
+              <div class="stat comments">
+                <span class="material-symbols-outlined">mode_comment</span>
+                <span>۱۴ دیدگاه ثبت‌شده</span>
+              </div> {% endcomment %}
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Content Layout -->
+        <div class="content-grid">
+          <!-- Primary Article Column -->
+          <article class="article-col">
+            <!-- Hero Featured Visual -->
+            {% if blog.cover %}
+            <div class="hero-visual">
+              <img alt="{{blog.title}}" src="{{blog.cover.url}}">              
+              <div class="hero-caption">
+                  {% if blog.excerpt %}
+                      <p>{{blog.excerpt}}</p>              
+                  {% endif %}
+                {% comment %} <span class="hero-badge">SF-NET 640/t</span> {% endcomment %}
+              </div>
+            </div>
+            {% endif %}
+
+            <!-- Article Body -->
+            <div class="ck-content">
+              {{ body_html|safe }}
+            </div>
+
+            <!-- Tags -->
+            
+            {% if tags %}
+            <section class="tags-section">
+               <div class="tags-label">
+                 <span class="material-symbols-outlined">sell</span>
+                 <span>برچسب‌ها و موضوعات مرتبط:</span>
+                </div>
+                <div class="tags-list">
+                  {% for tag in tags %}
+                    <a class="tag-link" href="{% url 'blog_list' %}?tag={{tag.slug}}">#{{tag.name}}</a>
+                  {% endfor %}
+                </div>
+              </section>
+              {% endif %}
+            </article>
+            
+            <!-- Sticky Sidebar -->
+            <aside class="sidebar-col">
+              <!-- Recipe Requirements (detailed) -->
+            {% if items %}
+            <div class="sidebar-card">
+              <div class="sidebar-card-header-bordered">
+                <span>آیتم‌های مورد نیاز ساخت</span>
+                <span class="material-symbols-outlined">build</span>
+              </div>
+              <div class="recipe-list-scroll">
+                {% for item in items %}
+                <a href="{% url 'item_detail' item.item.slug %}">
+
+                  <div class="recipe-item-detailed">
+                    <div class="recipe-item-left-detailed">
+                      <div class="recipe-icon-box">
+                        {% if item.item.icon %}
+                        <img src="{{ item.item.icon.url }}" alt="{{ item.item.title }}" class="recipe-item-img">
+                        {% else %}
+                        <span class="material-symbols-outlined icon-primary">memory</span>
+                        {% endif %}
+                      </div>
+                      <div class="recipe-item-info">
+                        <div class="recipe-item-name-row">
+                          <span class="name">{{item.item.name}}</span>
+                          <span class="recipe-qty-badge primary">x{{item.count}}</span>
+                        </div>
+                        {% comment %} <span class="recipe-item-sub tertiary">تی‌یر ۳</span> {% endcomment %}
+                      </div>
+                    </div>
+                    {% comment %} <span class="recipe-role-badge">مدیریت</span> {% endcomment %}
+                  </div>
+                </a>
+                  {% endfor %}
+                  
+                </div>
+              </div>
+              {% endif %}
+            
+            <!-- TOC -->
+            <div class="sidebar-card">
+              <div class="sidebar-card-header">
+                <span>فهرست سرفصل‌های مقاله</span>
+                <span class="material-symbols-outlined icon-tertiary">toc</span>
+              </div>
+              <nav class="toc-nav">
+                {% for item in toc_items %}
+                  <a class="toc-link" href="#{{ item.id }}">
+                    <span>{{ item.text }}</span>
+                    <span class="num">{{ forloop.counter|stringformat:"02d" }}</span>
+                  </a>
+                {% empty %}
+                  <p style="color: var(--color-on-surface-variant); font-size: 13px;">فهرستی برای این مقاله ثبت نشده است.</p>
+                {% endfor %}
+              </nav>
+            </div>
+
+            <!-- Community Helper -->
+            <div class="helper-card">
+              <div class="helper-header">
+                <span class="material-symbols-outlined">help_center</span>
+                <span>آیا در راه‌اندازی سؤالی دارید؟</span>
+              </div>
+              <p class="helper-text">
+                در سرور دیسکورد آکادمی، کانال تخصصی <strong>#slimefun-cargo</strong> به صورت ۲۴ ساعته توسط ناظران فنی پشتیبانی می‌شود.
+              </p>
+              <a class="helper-btn" href="#">
+                <span class="material-symbols-outlined">forum</span>
+                <span>ورود به تالار گفتگوی دیسکورد</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+        {% if related_blogs %}
+        <!-- Related Articles -->
+        <section class="related-section">
+          <div class="related-header">
+            <div class="related-header-left">
+              <span class="dot"></span>
+              <h2>وبلاگ‌های مشابه و مقالات مرتبط</h2>
+            </div>
+            <a class="related-archive" href="{% url 'blog_list' %}">
+              <span>مشاهده آرشیو کامل آموزش‌ها</span>
+              <span class="material-symbols-outlined">west</span>
+            </a>
+          </div>
+          <div class="related-grid">
+            {% for r_blog in related_blogs %}
+            <article class="related-card">
+              <div>
+                <div class="related-card-image">
+                  {% if r_blog.cover %}
+                  <div class="bg" style="background-image: url('{{r_blog.cover.url}}')"></div>
+                  {% endif %}
+                  {% comment %} <span class="related-card-badge primary">{{r_blog.common_tags}}</span> {% endcomment %}
+                </div>
+                <div class="related-card-body">
+                  <h3><a href="{% url 'blog_detail' r_blog.slug %}">{{r_blog.title}}</a></h3>
+                  
+                  <p>{% if r_blog.excerpt %}{{r_blog.excerpt}}{% else %}...{% endif %}</p>
+                </div>
+              </div>
+              <div class="related-card-footer">
+                <div class="meta">
+                  <span class="material-symbols-outlined">person</span>
+                  <span>{{r_blog.author}}</span>
+                </div>
+                <div class="meta time">
+                  <span class="material-symbols-outlined">calendar_month</span>
+                  <span>{{r_blog.created_at|jalali}}</span>
+                </div>
+              </div>
+            </article>
+            {% endfor %} 
+          </div>
+        </section>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="footer-logo-dot"></span>
+            <span class="footer-logo-text">اسلایم‌ فان</span>
+          </div>
+          <p class="footer-desc">بزرگترین پایگاه آموزشی فارسی‌زبان ماینکرفت و افزونه اسلایم‌فان. راهنمای گام به گام مهندسی، ماشین‌آلات پیشرفته و جادوگری مدرن.</p>
+        </div>
+        <div class="footer-col">
+          <h4>بخش‌های کلیدی</h4>
+          <ul class="footer-links">
+            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
+            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
+            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
+            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>اکستنشن‌ها و ادآن‌ها</h4>
+          <ul class="footer-links">
+            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
+            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
+            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
+            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ارتباط با جامعه</h4>
+          <p class="footer-community-text">به جمع بیش از ۱,۰۰۰ ماین‌کرفتر اسلایم‌فان ایرانی بپیوندید.</p>
+          <div class="footer-social">
+            <div class="social-btn discord">
+              <span>دیسکورد رسمی جامعه</span>
+              <span class="material-symbols-outlined">forum</span>
+            </div>
+            <div class="social-btn github">
+              <span>گیت‌هاب و مستندات باز</span>
+              <span class="material-symbols-outlined">terminal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© ۲۰۲6 آکادمی اسلایم فان ایران. توسعه یافته برای علاقمندان به گیمینگ .</p>
+      </div>
+    </div>
+  </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.querySelector('.search-input');
+    if (!searchInput) return;
+
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const q = searchInput.value.trim();
+            if (q.length === 0) return;
+            window.location.href = `/blog/?q=${encodeURIComponent(q)}`;
+        }
+    });
+});
+</script>
+</body>
+</html>
