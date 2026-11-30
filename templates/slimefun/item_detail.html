@@ -69,13 +69,16 @@
                   </div>
                 </div>
                 <div class="item-titles">
-                  <div class="item-english">
-                    <span class="item-english-label">ENGLISH:</span>
-                    <span class="item-english-name">{{item.name}}</span>
+                  <div class="item-persian">
+                    <span class="item-persian-label">Persian:</span>
+                    <span class="item-persian-name">{{item.persian_name}}</span>
                   </div>
-                  <h1 class="item-persian-title">{{item.persian_name}}</h1>
+                  <h1 class="item-english-title">{{item.name}}</h1>
                 </div>
               </div>
+              {% if user.is_superuser %}
+                <a href="{% url 'admin:slimefun_item_change' item.id%}">change</a>
+              {% endif %}
               <div class="item-badges">
                 <div class="item-badge">
                   <span class="material-symbols-outlined icon-tertiary">category</span>

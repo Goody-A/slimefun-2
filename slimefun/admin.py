@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.db import models
 from .models import (
     Category,
     Item,
@@ -8,6 +9,10 @@ from .models import (
     CraftingRecipe,
 )
 
+
+@admin.action(description='publish')
+def publish(modeladmin,request,queryset):
+    queryset.update(is_published=True)
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
@@ -26,7 +31,17 @@ class ItemAdmin(admin.ModelAdmin):
     search_fields = ['name', 'persian_name', 'slug']
     ordering = ['order', 'id']
     readonly_fields = ['slug']
-    list_select_related = ['category']
+    list_select_related = ['category','created_by']
+    actions=[publish]
+    def get_exclude(self, request, obj=None):
+        return ['created_by']
+    
+    def save_model(self,request,obj,form,change):
+        if not change:
+            obj.created_by = request.user
+            last_order = Item.objects.filter(category = obj.category).aggregate(max_order = models.Max('order'))['max_order']
+            obj.order = (last_order or 0)+1
+        super().save_model(request,obj,form,change)
 
 
 @admin.register(Enchantment)
@@ -46,7 +61,7 @@ class ItemEnchantmentAdmin(admin.ModelAdmin):
     list_display = ['item', 'enchantment', 'level']
     list_filter = ['enchantment']
     search_fields = ['item__name', 'enchantment__name']
-    autocomplete_fields = ['item', 'enchantment']  
+    autocomplete_fields = ['item', 'enchantment'] 
 
 
 @admin.register(CraftingRecipe)

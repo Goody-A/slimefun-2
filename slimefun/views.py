@@ -7,6 +7,7 @@ from blog.models import Blog
 
 
 def index(request):
+    item_count = Item.objects.count() or 0
     categories = Category.objects.filter(parent__isnull=True)
     category_count = categories.count()
     crafting_recipe_count = CraftingRecipe.objects.count()
@@ -22,6 +23,7 @@ def index(request):
         'category_count': category_count,
         'crafting_recipe_count': crafting_recipe_count,
         'latest_blogs': latest_blogs,
+        'item_count':item_count
     }
     return render(request, 'slimefun/index.html', context)
 

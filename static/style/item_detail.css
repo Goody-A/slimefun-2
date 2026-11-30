@@ -552,13 +552,13 @@ h1, h2, h3, h4 { margin: 0; }
   flex-direction: column;
 }
 
-.item-english {
+.item-persian {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.item-english-label {
+.item-persian-label {
   font-family: var(--font-label);
   font-size: 10px;
   line-height: 14px;
@@ -570,7 +570,7 @@ h1, h2, h3, h4 { margin: 0; }
   letter-spacing: 0.05em;
 }
 
-.item-english-name {
+.item-persian-name {
   font-family: var(--font-headline);
   font-size: 18px;
   line-height: 24px;
@@ -580,7 +580,7 @@ h1, h2, h3, h4 { margin: 0; }
   letter-spacing: -0.025em;
 }
 
-.item-persian-title {
+.item-english-title {
   font-family: var(--font-headline);
   font-size: 40px;
   line-height: 48px;
