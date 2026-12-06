@@ -25,14 +25,7 @@ class Enchantment(models.Model):
     def __str__(self):
         return self.name
 
-class CraftingStation(models.Model):
-    name = models.CharField(max_length=255, unique=True)
-    icon = models.ImageField(upload_to='media/icon/crafting_station', blank=True, null=True)
-
-    def __str__(self):
-        return self.name
        
-
 class Item(models.Model):
     name = models.CharField(max_length=255)
     persian_name = models.CharField(max_length=255,blank=True,null=True)
@@ -50,7 +43,6 @@ class Item(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     created_by = models.ForeignKey(to=User,on_delete=models.SET_NULL ,null=True)
     category = models.ForeignKey(to=Category,on_delete=models.SET_NULL,related_name='items' ,null=True)
-    crafting_station = models.ForeignKey(to=CraftingStation ,on_delete=models.SET_NULL,null=True,blank=True)
     enchantment = models.ManyToManyField(Enchantment,through='ItemEnchantment',related_name='items')
     order = models.PositiveIntegerField(default=0)
     
@@ -82,7 +74,27 @@ class ItemEnchantment(models.Model):
 
 class CraftingRecipe(models.Model):
     result_item = models.ForeignKey(Item, on_delete=models.CASCADE, related_name='recipes')
-    ingredient = models.ForeignKey(Item, on_delete=models.CASCADE, related_name='used_in_recipes')
-    slot = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(9)])
+    station = models.ForeignKey(Item, on_delete=models.SET_NULL, null=True, blank=True, related_name='crafting_recipes')
+    result_count = models.PositiveIntegerField(default=1)
+    rows = models.PositiveSmallIntegerField(default=3)
+    columns = models.PositiveSmallIntegerField(default=3)
+    name = models.CharField(max_length=255, blank=True)
+
+    def __str__(self):
+        return self.name or f"Recipe for {self.result_item.name}"
+
+    def get_slots(self):
+        slot_map = {ing.slot: ing for ing in self.ingredients.all()}
+        total = self.rows * self.columns
+        return [slot_map.get(i) for i in range(1, total + 1)]
+
+class RecipeIngredient(models.Model):
+    recipe = models.ForeignKey(CraftingRecipe,on_delete=models.CASCADE,related_name='ingredients')
+    item = models.ForeignKey(Item,on_delete=models.CASCADE,related_name='recipe_usages')
+    slot = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
     count = models.PositiveIntegerField(default=1)
-    is_slimefun = models.BooleanField(default=False)
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['recipe', 'slot'],
+                name='unique_recipe_slot')]

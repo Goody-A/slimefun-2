@@ -4,8 +4,8 @@ from .models import (
     Category,
     Item,
     Enchantment,
-    CraftingStation,
     ItemEnchantment,
+    RecipeIngredient,
     CraftingRecipe,
 )
 
@@ -50,10 +50,6 @@ class EnchantmentAdmin(admin.ModelAdmin):
     search_fields = ['name']
 
 
-@admin.register(CraftingStation)
-class CraftingStationAdmin(admin.ModelAdmin):
-    list_display = ['name']
-    search_fields = ['name']
 
 
 @admin.register(ItemEnchantment)
@@ -66,7 +62,8 @@ class ItemEnchantmentAdmin(admin.ModelAdmin):
 
 @admin.register(CraftingRecipe)
 class CraftingRecipeAdmin(admin.ModelAdmin):
-    list_display = ['result_item', 'ingredient', 'slot', 'count', 'is_slimefun']
-    list_filter = ['is_slimefun']
-    search_fields = ['result_item__name', 'ingredient__name']
-    autocomplete_fields = ['result_item', 'ingredient']
+    list_display = ['result_item', 'station', 'rows', 'columns', 'result_count']
+
+@admin.register(RecipeIngredient)
+class RecipeIngredientAdmin(admin.ModelAdmin):
+    list_display = ['recipe', 'item', 'slot', 'count']

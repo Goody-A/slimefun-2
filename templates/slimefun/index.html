@@ -6,7 +6,19 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="web_standard" name="shell-type">
-  <title>اسلایم فان</title>
+    <meta name="description" content="مرجع فارسی آموزش اسلایم فان؛ معرفی آیتم‌ها، ماشین‌آلات، دستور ساخت، کاربرد تجهیزات و آموزش کامل سیستم‌های مختلف اسلایم فان در ماینکرفت.">
+    
+    <meta name="robots" content="index, follow">
+    
+    <link rel="canonical" href="https://slimefun.ir/">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="اسلایم فان | مرجع فارسی آموزش پلاگین اسلایم فان">
+    <meta property="og:description" content="آموزش و معرفی آیتم‌ها، ماشین‌آلات و دستور ساخت تجهیزات اسلایم فان به زبان فارسی.">
+    <meta property="og:url" content="https://slimefun.ir/">
+    <meta property="og:site_name" content="اسلایم فان">
+    <meta property="og:locale" content="fa_IR">
+  <title>آموزش اسلایم فان</title>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="stylesheet" href="{% static "style/index.css" %}">
   <link rel="stylesheet" href="{% static "style/font.css" %}">
@@ -28,6 +40,9 @@
         </nav>
       </div>
       <div class="header-right">
+        {% if user.is_superuser %}
+                <a href="{% url 'recipe_builder' %}">recipe_builder</a>
+              {% endif %}
         <div class="search-box">
           <span class="material-symbols-outlined search-icon">search</span>
           <input id='search-input' class="search-input" placeholder="جستجو آیتم..." type="text">

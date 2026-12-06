@@ -131,7 +131,7 @@
                     <div class="energy-row">
                       <div class="energy-label">
                         <span class="material-symbols-outlined icon-primary">bolt</span>
-                        <span class="energy-label-text">نرخ تولید & مصرف انرژی:</span>
+                        <span class="energy-label-text">نرخ تولید &amp; مصرف انرژی:</span>
                       </div>
                       <span class="energy-value primary">{% if item.energy %}{{item.energy}}{% else %}-{% endif %}</span>
                     </div>
@@ -150,10 +150,6 @@
                       <span class="energy-value secondary">{% if item.capacity %}{{item.capacity}}{% else %}-{% endif %}</span>
                     </div>
                   </div>
-                  {% comment %} <div class="energy-footer">
-                    <span class="material-symbols-outlined">check_circle</span>
-                    <span>قابلیت اتصال مستقیم به رگولاتور انرژی</span>
-                  </div> {% endcomment %}
                 </div>
                 {% endif %}
 
@@ -164,39 +160,41 @@
                     <div class="sidebar-card-title-row">
                       <span class="sidebar-title-bar secondary"></span>
                       <h3 class="sidebar-card-title">اینچنت‌ها و قابلیت‌ها</h3>
+                    </div>
+                    <span class="sidebar-badge secondary">ENCHANTS</span>
+                  </div>
+                  <p class="enchants-intro">
+                    روی آیتم‌ها یا ابزارهای مرتبط این قابلیت‌ها فعال است (برای جزئیات ماوس را نگه دارید):
+                  </p>
+                  <div class="enchant-list">
+                    {% for enchant in enchantments %}
+                    <div class="enchant-item">
+                      <div class="enchant-row">
+                        <div class="enchant-name">
+                          <span class="material-symbols-outlined">auto_awesome</span>
+                          <span class="enchant-name-text">{{enchant.enchantment.name}}</span>
+                        </div>
+                        <div class="enchant-levels">
+                          <span class="enchant-level">Level {{enchant.level}}</span>
+                          <span class="enchant-max">(Max: {{enchant.enchantment.max_level}})</span>
+                        </div>
                       </div>
-                      <span class="sidebar-badge secondary">ENCHANTS</span>
+                      <div class="enchant-tooltip">
+                        <div class="enchant-tooltip-header">
+                          <span class="enchant-tooltip-name">{{enchant.enchantment.name}} {{enchant.level}}</span>
+                          <span class="enchant-tooltip-max">مکس لول: {{enchant.enchantment.max_level}}</span>
+                        </div>
+                        <p class="enchant-tooltip-desc">{{enchant.enchantment.description}}</p>
                       </div>
-                      <p class="enchants-intro">
-                        روی آیتم‌ها یا ابزارهای مرتبط این قابلیت‌ها فعال است (برای جزئیات ماوس را نگه دارید):
-                        </p>
-                        <div class="enchant-list">
-                          {% for enchant in enchantments %}
-                          <div class="enchant-item">
-                            <div class="enchant-row">
-                              <div class="enchant-name">
-                                <span class="material-symbols-outlined">auto_awesome</span>
-                                <span class="enchant-name-text">{{enchant.enchantment.name}}</span>
-                              </div>
-                              <div class="enchant-levels">
-                                <span class="enchant-level">Level {{enchant.level}}</span>
-                                <span class="enchant-max">(Max: {{enchant.enchantment.max_level}})</span>
-                              </div>
-                            </div>
-                            <div class="enchant-tooltip">
-                              <div class="enchant-tooltip-header">
-                                <span class="enchant-tooltip-name">{{enchant.enchantment.name}} {{enchant.level}}</span>
-                                <span class="enchant-tooltip-max">مکس لول: {{enchant.enchantment.max_level}}</span>
-                              </div>
-                              <p class="enchant-tooltip-desc">{{enchant.enchantment.description}}</p>
-                              {% comment %} <div class="enchant-tooltip-bonus">+100% دوام موثر</div> {% endcomment %}
-                            </div>
-                          </div>
-                          {% endfor %}
-                              {% endif %}
-                            </aside>
-                          </div>
-                                                          
+                    </div>
+                    {% endfor %}
+                  </div>
+                </div>
+                {% endif %}
+              </aside>
+            </div>
+          </section>
+
           <!-- Crafting Recipe Section -->
           {% if recipes %}
           <section class="crafting-section">
@@ -205,82 +203,106 @@
                 <span class="crafting-title-bar"></span>
                 <h3 class="crafting-title">دستور ساخت و فرمول کرفتینگ (Crafting Recipe)</h3>
               </div>
-              {% if item.crafting_station %}
-              <div class="crafting-device">
-                <span class="material-symbols-outlined">build_circle</span>
-                <span class="crafting-device-label">دستگاه مورد نیاز:</span>
-                <span class="crafting-device-name">{{item.crafting_station.name}}</span>
+            </div>
+
+            {% for recipe in recipes %}
+            <div class="crafting-frame{% if not forloop.first %} crafting-frame-extra{% endif %}">
+              {% if recipe.name or recipe.station %}
+              <div class="crafting-meta-top" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:1rem;">
+                {% if recipe.name %}
+                <div class="crafting-device">
+                  <span class="material-symbols-outlined">label</span>
+                  <span class="crafting-device-label">نام رسپی:</span>
+                  <span class="crafting-device-name">{{ recipe.name }}</span>
+                </div>
+                {% endif %}
+                {% if recipe.station %}
+                <div class="crafting-station-card">
+                  {% comment %} <span class="crafting-device-label">دستگاه مورد نیاز</span>
+                  <div class="crafting-station-arrow">
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                  </div> {% endcomment %}
+                  <a href="{% url 'item_detail' recipe.station.slug %}" class="crafting-station-item">
+                    <div class="crafting-station-icon">
+                      {% if recipe.station.icon %}
+                        <img src="{{ recipe.station.icon.url }}" alt="{{ recipe.station.name }}" class="craft-item-icon">
+                      {% else %}
+                        <span class="material-symbols-outlined icon-tertiary">build_circle</span>
+                      {% endif %}
+                    </div>
+                    <div class="crafting-station-texts">
+                      <span class="crafting-station-name">{{ recipe.station.persian_name|default:recipe.station.name }}</span>
+                      <span class="crafting-station-en">{{ recipe.station.name }}</span>
+                    </div>
+                  </a>
+                </div>
+                {% endif %}
               </div>
               {% endif %}
-            </div>
-            
-            <div class="crafting-frame">
+
               <div class="crafting-layout">
-                <!-- 3x3 Grid -->
+                <!-- Dynamic Grid -->
                 <div class="craft-grid-wrapper">
-                  <div class="craft-grid">
-                    <!-- Slot 1 -->
-                    {% for slot_num in '123456789' %}
+                  <div class="craft-grid" dir="ltr" style="grid-template-columns: repeat({{ recipe.columns }}, 1fr); direction: ltr;">
+                    {% for ing in recipe.get_slots %}
                     <div class="craft-slot">
-                      {% for r in recipes  %}
-                        {% if r.slot == forloop.parentloop.counter %}
-                        {% if r.ingredient.description %}
-                            <a href="{% url 'item_detail' r.ingredient.slug %}" class="craft-item-link">
-                        {% else %}
-                            <div class="craft-item-link">
-                        {% endif %}
-                            {% if r.ingredient.icon %}
-                                  <img src="{{ r.ingredient.icon.url }}"alt="{{ r.ingredient.name }}"class="craft-item-icon">
-                                {% else %}
-                                  <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
-                              {% endif %}
-                              <span class="craft-slot-count">{% if r.count > 1 %}{{r.count}}{% endif %}</span>
-                              <div class="craft-tooltip">
-                                <span class="craft-tooltip-name tertiary ">{{r.ingredient.name}}</span>
-                                <span class="craft-tooltip-desc">{{r.ingredient.persian_name}}</span>
-                                {% if r.ingredient.description %}
-                                <span class="craft-tooltip-desc r_link">اطلاعات بیشتر+</span>
-                                {% endif %}
-                              </div>
-                              {% if r.ingredient.description %}
-                            </a>
-                            {% else %}
+                      {% if ing %}
+                        <a href="{% url 'item_detail' ing.item.slug %}" class="craft-item-link">
+                          {% if ing.item.icon %}
+                            <img src="{{ ing.item.icon.url }}" alt="{{ ing.item.name }}" class="craft-item-icon">
+                          {% else %}
+                            <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
+                          {% endif %}
+                          {% if ing.count > 1 %}
+                            <span class="craft-slot-count">{{ ing.count }}</span>
+                          {% endif %}
+                          <div class="craft-tooltip">
+                            <span class="craft-tooltip-name tertiary">{{ ing.item.name }}</span>
+                            {% if ing.item.persian_name %}
+                              <span class="craft-tooltip-desc">{{ ing.item.persian_name }}</span>
+                            {% endif %}
+                            <span class="craft-tooltip-desc r_link">اطلاعات بیشتر +</span>
                           </div>
-                          {% endif %}
-                          {% endif %}
-                          {% endfor %}
-                        </div>
-                        {% endfor %}
-                        
-                      </div>
+                        </a>
+                      {% endif %}
                     </div>
-                    
-                    <!-- Arrow -->
-                    <div class="craft-arrow">
-                      <span class="material-symbols-outlined">arrow_back</span>
-                      <span class="craft-arrow-label">CRAFT</span>
-                    </div>
-                    
-                    <!-- Output -->
-                    <div class="craft-output">
-                      <div class="craft-output-slot">
-                        {% if item.icon %}
-                              <img src="{{ item.icon.url }}"alt="{{ item.name }}"class="craft-item-icon">
-                            {% else %}
-                              <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
-                          {% endif %}
-                        <span class="craft-output-count">1</span>
-                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="craft-arrow">
+                  <span class="material-symbols-outlined">arrow_back</span>
+                  <span class="craft-arrow-label">CRAFT</span>
+                </div>
+
+                <!-- Output -->
+                <div class="craft-output">
+                  <div class="craft-output-slot">
+                    {% if item.icon %}
+                      <img src="{{ item.icon.url }}" alt="{{ item.name }}" class="craft-item-icon">
+                    {% else %}
+                      <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
+                    {% endif %}
+                    {% if recipe.result_count > 1 %}
+                      <span class="craft-output-count">{{ recipe.result_count }}</span>
+                    {% else %}
+                      <span class="craft-output-count">1</span>
+                    {% endif %}
+                  </div>
+                  {% if recipe.result_count > 1 %}
+                    <span class="craft-output-badge">×{{ recipe.result_count }}</span>
+                  {% endif %}
                 </div>
               </div>
             </div>
-            {% endif %}
+            {% endfor %}
           </section>
-        </section>
+          {% endif %}
+        </div>
       </div>
     </div>
-  </div>
-</main>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner">

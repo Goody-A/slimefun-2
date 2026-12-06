@@ -9,7 +9,6 @@ venv/
 .env
 db.sqlite3
 staticfiles/
-migrations/
 # Media
 media/
 
