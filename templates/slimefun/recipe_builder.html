@@ -340,7 +340,10 @@
       <button class="btn" id="btn-new" title="رسپی جدید">
         <span class="material-symbols-outlined">add</span> جدید
       </button>
-      <button class="btn btn-primary" id="btn-save">
+      <button class="btn" id="btn-save-as" title="ذخیره به‌عنوان رسپی جدید (کپی)">
+        <span class="material-symbols-outlined">content_copy</span> ذخیره به‌عنوان جدید
+      </button>
+      <button class="btn btn-primary" id="btn-save" title="ذخیره تغییرات روی همین رسپی">
         <span class="material-symbols-outlined">save</span> ذخیره
       </button>
     </div>
@@ -641,7 +644,7 @@
   });
 
   // ===================== Save =====================
-  document.getElementById('btn-save').addEventListener('click', async () => {
+  async function saveRecipe(forceNew = false) {
     if (!state.resultItem) {
       toast('اول آیتم خروجی را انتخاب کن', true);
       return;
@@ -653,7 +656,7 @@
     }));
 
     const payload = {
-      recipe_id: state.recipeId,
+      recipe_id: forceNew ? null : state.recipeId,
       result_item_id: state.resultItem.id,
       station_id: state.station ? state.station.id : null,
       result_count: state.resultCount,
@@ -675,7 +678,7 @@
       const data = await res.json();
       if (data.ok) {
         state.recipeId = data.recipe_id;
-        toast(data.message || 'ذخیره شد ✓');
+        toast(forceNew ? 'رسپی جدید ذخیره شد ✓' : (data.message || 'ذخیره شد ✓'));
         loadRecentRecipes();
       } else {
         toast(data.error || 'خطا در ذخیره', true);
@@ -683,7 +686,10 @@
     } catch (err) {
       toast('خطای شبکه', true);
     }
-  });
+  }
+
+  document.getElementById('btn-save').addEventListener('click', () => saveRecipe(false));
+  document.getElementById('btn-save-as').addEventListener('click', () => saveRecipe(true));
 
   // ===================== New =====================
   document.getElementById('btn-new').addEventListener('click', () => {
