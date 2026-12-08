@@ -73,7 +73,7 @@ def guide_api(request):
                 "slug": item.slug,
                 "icon_url": item.icon.url if item.icon else None,
                 "short_description": item.short_description,
-                "description": item.description,
+                "page": item.page,  
                 "energy": item.energy or "",
                 "buffer": item.buffer or "",
                 "capacity": item.capacity or "",
@@ -100,7 +100,7 @@ def search_api(request):
                 "slug": item.slug,
                 "icon_url": item.icon.url if item.icon else None,
                 "short_description": item.short_description,
-                "description": item.description,
+                "page": item.page,  
                 "energy": item.energy or "",
                 "buffer": item.buffer or "",
                 "capacity": item.capacity or "",
@@ -112,7 +112,7 @@ def search_api(request):
 
 
 def item_detail(request, slug):
-    item = get_object_or_404(Item, slug=slug)
+    item = get_object_or_404(Item, slug=slug,is_published=True,page=True)
     enchantments = ItemEnchantment.objects.filter(item=item).select_related('enchantment')
     recipes = (
         CraftingRecipe.objects.filter(result_item=item).select_related('station').prefetch_related('ingredients__item').order_by('id'))

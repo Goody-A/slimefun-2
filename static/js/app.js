@@ -85,7 +85,7 @@ grid.addEventListener("click", (event) => {
     const { type, id, description, slug } = slot.dataset;
 
     // آیتم‌هایی که صفحه اختصاصی دارن → برو به detail
-    if (type === "item" && description?.trim() && slug?.trim()) {
+    if (type === "item" && slot.dataset.page === "1" && slug?.trim()) {
         const url = grid.dataset.itemUrlTemplate.replace(
             "__slug__",
             encodeURIComponent(slug)
@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (slot.dataset.buffer) energyLines.push(`ظرفیت داخلی  آیتم : ${slot.dataset.buffer}`);
         if (slot.dataset.capacity) energyLines.push(`ظرفیت: ${slot.dataset.capacity}`);
 
-        if (slot.dataset.type === "item" && slot.dataset.description) {
+        if (slot.dataset.type === "item" && slot.dataset.page === "1") {
             energyLines.push('اطلاعات بیشتر+');
         }
 
@@ -219,6 +219,7 @@ function renderPage() {
         slot.dataset.buffer = item.buffer || "";
         slot.dataset.capacity = item.capacity || "";
         slot.dataset.is_electric = item.is_electric ? "1" : "";
+        slot.dataset.page = item.page ? "1" : "";
         if (item.icon_url) {
             const img = document.createElement("img");
             img.src = item.icon_url;

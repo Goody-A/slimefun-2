@@ -39,6 +39,7 @@ class Item(models.Model):
     capacity = models.CharField(max_length=55,null=True,blank=True)
     is_electric = models.BooleanField(default=False)
     is_published = models.BooleanField(default=False)
+    page = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     created_by = models.ForeignKey(to=User,on_delete=models.SET_NULL ,null=True)

@@ -95,6 +95,7 @@
           </section>
 
           <!-- Content Grid -->
+          {% if item.description or item.is_electric or enchantments %}
           <section class="content-section">
             <div class="content-grid">
               <!-- Main Article -->
@@ -109,12 +110,13 @@
                     </div>
                   </div>
                 </div>
+                
 
                 <article class="article-body">
                   {{item.description|safe}}
                 </article>
               </div>
-
+              
               <!-- Sidebar -->
               <aside class="sidebar">
                 {% if item.is_electric %}
@@ -152,7 +154,7 @@
                   </div>
                 </div>
                 {% endif %}
-
+                
                 {% if enchantments %}
                 <!-- Enchantments -->
                 <div class="sidebar-card">
@@ -194,14 +196,15 @@
               </aside>
             </div>
           </section>
-
+          {% endif %}
+          
           <!-- Crafting Recipe Section -->
           {% if recipes %}
           <section class="crafting-section">
             <div class="crafting-header">
               <div class="crafting-title-row">
                 <span class="crafting-title-bar"></span>
-                <h3 class="crafting-title">دستور ساخت و فرمول کرفتینگ (Crafting Recipe)</h3>
+                <h3 class="crafting-title">دستور ساخت (Crafting Recipe)</h3>
               </div>
             </div>
 

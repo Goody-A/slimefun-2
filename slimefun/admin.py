@@ -22,6 +22,17 @@ class CategoryAdmin(admin.ModelAdmin):
     search_fields = ['name', 'slug']
     prepopulated_fields = {'slug': ('name',)} 
 
+@admin.action(description='فعال کردن صفحه اختصاص')
+def enable_page(modeladmin, request, queryset):
+    queryset.update(page=True)
+
+@admin.action(description='غیرفعال کردن صفحه اختصاصی')
+def disable_page(modeladmin, request, queryset):
+    queryset.update(page=False)
+
+@admin.action(description='پاک کردن توضیحات')
+def del_desc(modeladmin, request, queryset):
+    queryset.update(description=None)
 
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
@@ -32,7 +43,7 @@ class ItemAdmin(admin.ModelAdmin):
     ordering = ['order', 'id']
     readonly_fields = ['slug']
     list_select_related = ['category','created_by']
-    actions=[publish]
+    actions = [publish, enable_page, disable_page,del_desc]
     def get_exclude(self, request, obj=None):
         return ['created_by']
     
