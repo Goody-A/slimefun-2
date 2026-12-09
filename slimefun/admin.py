@@ -74,7 +74,9 @@ class ItemEnchantmentAdmin(admin.ModelAdmin):
 @admin.register(CraftingRecipe)
 class CraftingRecipeAdmin(admin.ModelAdmin):
     list_display = ['result_item', 'station', 'rows', 'columns', 'result_count']
+    search_fields = ['result_item', 'station']
 
 @admin.register(RecipeIngredient)
 class RecipeIngredientAdmin(admin.ModelAdmin):
     list_display = ['recipe', 'item', 'slot', 'count']
+    autocomplete_fields = ['item','recipe'] 

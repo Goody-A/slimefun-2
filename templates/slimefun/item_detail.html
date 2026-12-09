@@ -248,28 +248,38 @@
                 <div class="craft-grid-wrapper">
                   <div class="craft-grid" dir="ltr" style="grid-template-columns: repeat({{ recipe.columns }}, 1fr); direction: ltr;">
                     {% for ing in recipe.get_slots %}
-                    <div class="craft-slot">
-                      {% if ing %}
-                        <a href="{% url 'item_detail' ing.item.slug %}" class="craft-item-link">
-                          {% if ing.item.icon %}
-                            <img src="{{ ing.item.icon.url }}" alt="{{ ing.item.name }}" class="craft-item-icon">
+                      <div class="craft-slot">
+                        {% if ing %}
+                          {% if ing.item.page %}
+                            <a href="{% url 'item_detail' ing.item.slug %}" class="craft-item-link">
                           {% else %}
-                            <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
+                            <div class="craft-item-link">
                           {% endif %}
-                          {% if ing.count > 1 %}
-                            <span class="craft-slot-count">{{ ing.count }}</span>
+                              {% if ing.item.icon %}
+                                <img src="{{ ing.item.icon.url }}" alt="{{ ing.item.name }}" class="craft-item-icon">
+                              {% else %}
+                                <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
+                              {% endif %}
+                              {% if ing.count > 1 %}
+                                <span class="craft-slot-count">{{ ing.count }}</span>
+                              {% endif %}
+                              <div class="craft-tooltip">
+                                <span class="craft-tooltip-name tertiary">{{ ing.item.name }}</span>
+                                {% if ing.item.persian_name %}
+                                  <span class="craft-tooltip-desc">{{ ing.item.persian_name }}</span>
+                                {% endif %}
+                                {% if ing.item.page %}
+                                  <span class="craft-tooltip-desc r_link">اطلاعات بیشتر +</span>
+                                {% endif %}
+                              </div>
+                          {% if ing.item.page %}
+                            </a>
+                          {% else %}
+                            </div>
                           {% endif %}
-                          <div class="craft-tooltip">
-                            <span class="craft-tooltip-name tertiary">{{ ing.item.name }}</span>
-                            {% if ing.item.persian_name %}
-                              <span class="craft-tooltip-desc">{{ ing.item.persian_name }}</span>
-                            {% endif %}
-                            <span class="craft-tooltip-desc r_link">اطلاعات بیشتر +</span>
-                          </div>
-                        </a>
-                      {% endif %}
-                    </div>
-                    {% endfor %}
+                        {% endif %}
+                      </div>
+                      {% endfor %}
                   </div>
                 </div>
 

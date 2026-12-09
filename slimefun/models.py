@@ -43,7 +43,7 @@ class Item(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     created_by = models.ForeignKey(to=User,on_delete=models.SET_NULL ,null=True)
-    category = models.ForeignKey(to=Category,on_delete=models.SET_NULL,related_name='items' ,null=True)
+    category = models.ForeignKey(to=Category,on_delete=models.SET_NULL,related_name='items' ,null=True,blank=True)
     enchantment = models.ManyToManyField(Enchantment,through='ItemEnchantment',related_name='items')
     order = models.PositiveIntegerField(default=0)
     
