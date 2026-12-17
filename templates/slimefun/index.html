@@ -26,31 +26,55 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="header-inner">
-      <div class="header-left">
-        <a href="{% url 'home' %}">
-        <div class="logo-badge ">
+  <div class="header-inner">
+    <div class="header-left">
+      <a href="{% url 'home' %}">
+        <div class="logo-badge">
           <span class="logo-dot"></span>
           <span class="logo-text">اسلایم فان</span>
-          <span class="logo-version">SFv4</span>
         </div>
-        </a>
-        <nav class="main-nav">
-          <a aria-current="page" class="nav-link " data-path="blog-and-articles" href="{% url 'blog_list' %}">وبلاگ و مقالات</a>
-        </nav>
-      </div>
-      <div class="header-right">
-        {% if user.is_superuser %}
-                <a href="{% url 'recipe_builder' %}">recipe_builder</a>
-              {% endif %}
-        <div class="search-box">
-          <span class="material-symbols-outlined search-icon">search</span>
-          <input id='search-input' class="search-input" placeholder="جستجو آیتم..." type="text">
-          <span class="search-hotkey">TAB</span>
-        </div>
-      </div>
+      </a>
+      <nav class="main-nav">
+        <a aria-current="page" class="nav-link" data-path="blog-and-articles" href="{% url 'blog_list' %}">وبلاگ و مقالات</a>
+      </nav>
     </div>
-  </header>
+
+    <div class="header-right">
+      {% if user.is_superuser %}
+        <a href="{% url 'recipe_builder' %}">recipe_builder</a>
+      {% endif %}
+
+      <!-- دسکتاپ: اینپوت مستقیم -->
+      <div class="search-box">
+        <span class="material-symbols-outlined search-icon">search</span>
+        <input id="search-input" class="search-input" placeholder="جستجو آیتم..." type="text">
+        <span class="search-hotkey">TAB</span>
+      </div>
+
+      <!-- موبایل/تبلت: دکمه جستجو -->
+      <button class="search-toggle" type="button" aria-label="جستجو">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+
+      <!-- موبایل/تبلت: دکمه وبلاگ -->
+      <a class="mobile-blog-btn" href="{% url 'blog_list' %}">
+        <span class="material-symbols-outlined">article</span>
+        <span>وبلاگ</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- اینپوت جستجوی موبایل (زیر هدر باز می‌شه) -->
+  <div class="mobile-search" id="mobileSearch">
+    <div class="mobile-search-inner">
+      <span class="material-symbols-outlined search-icon">search</span>
+      <input class="search-input mobile-search-input" placeholder="جستجو آیتم..." type="text">
+      <button class="mobile-search-close" type="button" aria-label="بستن">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+  </div>
+</header>
 
   <main class="site-main">
     <div class="main-wrapper">
@@ -380,7 +404,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-grid">
+      {% comment %} <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo">
             <span class="footer-logo-dot"></span>
@@ -420,7 +444,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> {% endcomment %}
       <div class="footer-bottom">
         <p>© ۲۰۲6 آکادمی اسلایم فان ایران. توسعه یافته برای علاقمندان به گیمینگ .</p>
       </div>

@@ -13,29 +13,53 @@
   <link rel="icon" href="{{item.icon.url}}">
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="header-left">
-        <a href="{% url 'home' %}">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a href="{% url 'home' %}">
         <div class="logo-badge">
           <span class="logo-dot"></span>
-            <span class="logo-text">اسلایم فان</span>
-            <span class="logo-version">SFv4</span>
-          </div>
-        </a>
-        <nav class="main-nav">
-          <a class="nav-link active" data-path="blog-and-articles" href="{% url 'blog_list' %}">وبلاگ و مقالات</a>
-        </nav>
-      </div>
-      <div class="header-right">
-        <div class="search-box">
-          <span class="material-symbols-outlined search-icon">search</span>
-          <input class="search-input" placeholder="جستجو آیتم..." type="text">
-          <span class="search-hotkey">TAB</span>
+          <span class="logo-text">اسلایم فان</span>
+          <span class="logo-version">SFv4</span>
         </div>
-      </div>
+      </a>
+      <nav class="main-nav">
+        <a class="nav-link active" data-path="blog-and-articles" href="{% url 'blog_list' %}">وبلاگ و مقالات</a>
+      </nav>
     </div>
-  </header>
+
+    <div class="header-right">
+      <!-- دسکتاپ: اینپوت مستقیم -->
+      <div class="search-box">
+        <span class="material-symbols-outlined search-icon">search</span>
+        <input class="search-input" placeholder="جستجو آیتم..." type="text">
+        <span class="search-hotkey">TAB</span>
+      </div>
+
+      <!-- موبایل: دکمه جستجو -->
+      <button class="search-toggle" type="button" aria-label="جستجو">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+
+      <!-- دکمه وبلاگ در موبایل -->
+      <a class="mobile-blog-btn" href="{% url 'blog_list' %}">
+        <span class="material-symbols-outlined">article</span>
+        <span>وبلاگ</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- اینپوت جستجوی موبایل (زیر هدر باز می‌شه) -->
+  <div class="mobile-search" id="mobileSearch">
+    <div class="mobile-search-inner">
+      <span class="material-symbols-outlined search-icon">search</span>
+      <input class="search-input mobile-search-input" placeholder="جستجو آیتم..." type="text">
+      <button class="mobile-search-close" type="button" aria-label="بستن">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+  </div>
+</header>
 
   <main class="site-main">
     <div class="main-wrapper">
@@ -81,15 +105,15 @@
               {% endif %}
               <div class="item-badges">
                 <div class="item-badge">
-                  <span class="material-symbols-outlined icon-tertiary">category</span>
+                  {% comment %} <span class="material-symbols-outlined icon-tertiary">category</span> {% endcomment %}
                   <span class="item-badge-label">دسته‌بندی:</span>
                   <span class="item-badge-value tertiary">{{item.category.name}}</span>
                 </div>
-                <div class="item-badge">
+                {% comment %} <div class="item-badge">
                   <span class="material-symbols-outlined icon-primary">bolt</span>
                   <span class="item-badge-label">برقی:</span>
                   <span class="item-badge-value primary">{% if item.is_electric %}بله{% else %}خیر{% endif%}</span>
-                </div>
+                </div> {% endcomment %}
               </div>
             </div>
           </section>
@@ -198,120 +222,111 @@
           </section>
           {% endif %}
           
-          <!-- Crafting Recipe Section -->
-          {% if recipes %}
-          <section class="crafting-section">
-            <div class="crafting-header">
-              <div class="crafting-title-row">
-                <span class="crafting-title-bar"></span>
-                <h3 class="crafting-title">دستور ساخت (Crafting Recipe)</h3>
-              </div>
-            </div>
+         <!-- Crafting Recipe Section -->
+{% if recipes %}
+    <section class="crafting-section">
+      <div class="crafting-header">
+        <div class="crafting-title-row">
+          <span class="crafting-title-bar"></span>
+          <h3 class="crafting-title">دستور ساخت</h3>
+        </div>
+      </div>
 
-            {% for recipe in recipes %}
-            <div class="crafting-frame{% if not forloop.first %} crafting-frame-extra{% endif %}">
-              {% if recipe.name or recipe.station %}
-              <div class="crafting-meta-top" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:1rem;">
-                {% if recipe.name %}
-                <div class="crafting-device">
-                  <span class="material-symbols-outlined">label</span>
-                  <span class="crafting-device-label">نام رسپی:</span>
-                  <span class="crafting-device-name">{{ recipe.name }}</span>
-                </div>
-                {% endif %}
-                {% if recipe.station %}
-                <div class="crafting-station-card">
-                  {% comment %} <span class="crafting-device-label">دستگاه مورد نیاز</span>
-                  <div class="crafting-station-arrow">
-                    <span class="material-symbols-outlined">arrow_forward</span>
-                  </div> {% endcomment %}
-                  <a href="{% url 'item_detail' recipe.station.slug %}" class="crafting-station-item">
-                    <div class="crafting-station-icon">
-                      {% if recipe.station.icon %}
-                        <img src="{{ recipe.station.icon.url }}" alt="{{ recipe.station.name }}" class="craft-item-icon">
-                      {% else %}
-                        <span class="material-symbols-outlined icon-tertiary">build_circle</span>
-                      {% endif %}
-                    </div>
-                    <div class="crafting-station-texts">
-                      <span class="crafting-station-name">{{ recipe.station.persian_name|default:recipe.station.name }}</span>
-                      <span class="crafting-station-en">{{ recipe.station.name }}</span>
-                    </div>
-                  </a>
-                </div>
+      <div class="recipe-list{% if total == 1 %} recipe-list-single{% elif total|divisibleby:2 == False %} recipe-list-odd{% endif %}">
+        {% for recipe in recipes %}
+        <div class="recipe-card{% if not forloop.first %} recipe-card-extra{% endif %}">
+
+          {% if recipe.name or recipe.station %}
+          <div class="recipe-meta">
+            {% if recipe.name %}
+            <div class="recipe-name">
+              <span class="material-symbols-outlined">label</span>
+              <span>{{ recipe.name }}</span>
+            </div>
+            {% endif %}
+
+            {% if recipe.station %}
+            <a href="{% url 'item_detail' recipe.station.slug %}" class="recipe-station">
+              <div class="recipe-station-icon">
+                {% if recipe.station.icon %}
+                  <img src="{{ recipe.station.icon.url }}" alt="{{ recipe.station.name }}">
+                {% else %}
+                  <span class="material-symbols-outlined">build_circle</span>
                 {% endif %}
               </div>
-              {% endif %}
-
-              <div class="crafting-layout">
-                <!-- Dynamic Grid -->
-                <div class="craft-grid-wrapper">
-                  <div class="craft-grid" dir="ltr" style="grid-template-columns: repeat({{ recipe.columns }}, 1fr); direction: ltr;">
-                    {% for ing in recipe.get_slots %}
-                      <div class="craft-slot">
-                        {% if ing %}
-                          {% if ing.item.page %}
-                            <a href="{% url 'item_detail' ing.item.slug %}" class="craft-item-link">
-                          {% else %}
-                            <div class="craft-item-link">
-                          {% endif %}
-                              {% if ing.item.icon %}
-                                <img src="{{ ing.item.icon.url }}" alt="{{ ing.item.name }}" class="craft-item-icon">
-                              {% else %}
-                                <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
-                              {% endif %}
-                              {% if ing.count > 1 %}
-                                <span class="craft-slot-count">{{ ing.count }}</span>
-                              {% endif %}
-                              <div class="craft-tooltip">
-                                <span class="craft-tooltip-name tertiary">{{ ing.item.name }}</span>
-                                {% if ing.item.persian_name %}
-                                  <span class="craft-tooltip-desc">{{ ing.item.persian_name }}</span>
-                                {% endif %}
-                                {% if ing.item.page %}
-                                  <span class="craft-tooltip-desc r_link">اطلاعات بیشتر +</span>
-                                {% endif %}
-                              </div>
-                          {% if ing.item.page %}
-                            </a>
-                          {% else %}
-                            </div>
-                          {% endif %}
-                        {% endif %}
-                      </div>
-                      {% endfor %}
-                  </div>
-                </div>
-
-                <!-- Arrow -->
-                <div class="craft-arrow">
-                  <span class="material-symbols-outlined">arrow_back</span>
-                  <span class="craft-arrow-label">CRAFT</span>
-                </div>
-
-                <!-- Output -->
-                <div class="craft-output">
-                  <div class="craft-output-slot">
-                    {% if item.icon %}
-                      <img src="{{ item.icon.url }}" alt="{{ item.name }}" class="craft-item-icon">
-                    {% else %}
-                      <span class="material-symbols-outlined icon-tertiary">inventory_2</span>
-                    {% endif %}
-                    {% if recipe.result_count > 1 %}
-                      <span class="craft-output-count">{{ recipe.result_count }}</span>
-                    {% else %}
-                      <span class="craft-output-count">1</span>
-                    {% endif %}
-                  </div>
-                  {% if recipe.result_count > 1 %}
-                    <span class="craft-output-badge">×{{ recipe.result_count }}</span>
-                  {% endif %}
-                </div>
+              <div class="recipe-station-text">
+                <span class="recipe-station-fa">{{ recipe.station.persian_name|default:recipe.station.name }}</span>
+                <span class="recipe-station-en">{{ recipe.station.name }}</span>
               </div>
-            </div>
-            {% endfor %}
-          </section>
+            </a>
+            {% endif %}
+          </div>
           {% endif %}
+
+          <div class="recipe-body">
+            <!-- 9-slot grid -->
+            <div class="recipe-grid-wrap">
+              <div class="recipe-grid" dir="ltr" style="grid-template-columns: repeat({{ recipe.columns }}, 1fr);">
+                {% for ing in recipe.get_slots %}
+                  <div class="recipe-slot">
+                    {% if ing %}
+                      {% if ing.item.page %}
+                        <a href="{% url 'item_detail' ing.item.slug %}" class="recipe-slot-link">
+                      {% else %}
+                        <div class="recipe-slot-link">
+                      {% endif %}
+                          {% if ing.item.icon %}
+                            <img src="{{ ing.item.icon.url }}" alt="{{ ing.item.name }}" class="recipe-slot-icon">
+                          {% else %}
+                            <span class="material-symbols-outlined">inventory_2</span>
+                          {% endif %}
+                          {% if ing.count > 1 %}
+                            <span class="recipe-slot-count">{{ ing.count }}</span>
+                          {% endif %}
+                          <div class="recipe-tooltip">
+                            <span class="recipe-tooltip-name">{{ ing.item.name }}</span>
+                            {% if ing.item.persian_name %}
+                              <span class="recipe-tooltip-fa">{{ ing.item.persian_name }}</span>
+                            {% endif %}
+                            {% if ing.item.page %}
+                              <span class="recipe-tooltip-link">اطلاعات بیشتر +</span>
+                            {% endif %}
+                          </div>
+                      {% if ing.item.page %}
+                        </a>
+                      {% else %}
+                        </div>
+                      {% endif %}
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <!-- Arrow -->
+            <div class="recipe-arrow">
+              <span class="material-symbols-outlined">arrow_back</span>
+              {% comment %} <span class="recipe-arrow-label">CRAFT</span> {% endcomment %}
+            </div>
+
+            <!-- Output -->
+              <div class="recipe-output">
+                <div class="recipe-output-slot">
+                  {% if item.icon %}
+                    <img src="{{ item.icon.url }}" alt="{{ item.name }}" class="recipe-slot-icon">
+                  {% else %}
+                    <span class="material-symbols-outlined">inventory_2</span>
+                  {% endif %}
+                  <span class="recipe-output-count">{{ recipe.result_count|default:1 }}</span>
+                </div>
+              </div>  
+          </div>
+
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+{% endif %}
         </div>
       </div>
     </div>
@@ -319,7 +334,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-grid">
+      {% comment %} <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo">
             <span class="footer-logo-dot"></span>
@@ -359,7 +374,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> {% endcomment %}
       <div class="footer-bottom">
         <p>© ۲۰۲6 آکادمی اسلایم فان ایران. توسعه یافته برای علاقمندان به گیمینگ .</p>
       </div>
@@ -378,6 +393,52 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = `/?q=${encodeURIComponent(q)}`;
         }
     });
+});
+document.addEventListener('DOMContentLoaded', () => {
+  // جستجوی دسکتاپ
+  const searchInput = document.querySelector('.search-input');
+  if (searchInput) {
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = searchInput.value.trim();
+        if (q.length === 0) return;
+        window.location.href = `/?q=${encodeURIComponent(q)}`;
+      }
+    });
+  }
+
+  // جستجوی موبایل
+  const toggleBtn = document.querySelector('.search-toggle');
+  const mobileSearch = document.getElementById('mobileSearch');
+  const closeBtn = document.querySelector('.mobile-search-close');
+  const mobileInput = document.querySelector('.mobile-search-input');
+
+  if (toggleBtn && mobileSearch) {
+    toggleBtn.addEventListener('click', () => {
+      mobileSearch.classList.toggle('open');
+      if (mobileSearch.classList.contains('open') && mobileInput) {
+        setTimeout(() => mobileInput.focus(), 50);
+      }
+    });
+  }
+
+  if (closeBtn && mobileSearch) {
+    closeBtn.addEventListener('click', () => {
+      mobileSearch.classList.remove('open');
+    });
+  }
+
+  if (mobileInput) {
+    mobileInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = mobileInput.value.trim();
+        if (q.length === 0) return;
+        window.location.href = `/?q=${encodeURIComponent(q)}`;
+      }
+    });
+  }
 });
 </script>
 </body>

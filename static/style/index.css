@@ -1,13 +1,12 @@
 /* ==========================================================================
-Slimefun Academy - Vanilla CSS Conversion
-Pixel-perfect recreation of the original Tailwind design
-========================================================================== */
+   Slimefun Academy - Vanilla CSS
+   ========================================================================== */
 
 /* --------------------------------------------------------------------------
-1. CSS Custom Properties (Design Tokens)
--------------------------------------------------------------------------- */
+   1. Design Tokens
+   -------------------------------------------------------------------------- */
 :root {
-  /* Surface & Background */
+  /* Surfaces */
   --color-background: #131315;
   --color-surface: #131315;
   --color-surface-container-lowest: #0e0e10;
@@ -16,15 +15,12 @@ Pixel-perfect recreation of the original Tailwind design
   --color-surface-container-high: #2a2a2c;
   --color-surface-container-highest: #353437;
   --color-surface-bright: #39393b;
-  --color-surface-dim: #131315;
   --color-surface-variant: #353437;
 
-  /* On-surface / Text */
+  /* On-surface */
   --color-on-surface: #e5e1e4;
   --color-on-surface-variant: #bbcbb3;
   --color-on-background: #e5e1e4;
-  --color-inverse-on-surface: #303032;
-  --color-inverse-surface: #e5e1e4;
 
   /* Primary (Green) */
   --color-primary: #f6ffef;
@@ -34,11 +30,9 @@ Pixel-perfect recreation of the original Tailwind design
   --color-primary-fixed: #74ff6b;
   --color-primary-fixed-dim: #33e43d;
   --color-on-primary-fixed: #002202;
-  --color-on-primary-fixed-variant: #005309;
   --color-surface-tint: #33e43d;
-  --color-inverse-primary: #006e10;
 
-  /* Secondary (Magenta/Pink) */
+  /* Secondary (Magenta) */
   --color-secondary: #ffaaf3;
   --color-on-secondary: #5b005b;
   --color-secondary-container: #a900a9;
@@ -46,7 +40,6 @@ Pixel-perfect recreation of the original Tailwind design
   --color-secondary-fixed: #ffd7f5;
   --color-secondary-fixed-dim: #ffaaf3;
   --color-on-secondary-fixed: #380038;
-  --color-on-secondary-fixed-variant: #810081;
 
   /* Tertiary (Cyan) */
   --color-tertiary: #f0fffe;
@@ -56,7 +49,6 @@ Pixel-perfect recreation of the original Tailwind design
   --color-tertiary-fixed: #4df9f9;
   --color-tertiary-fixed-dim: #0edcdd;
   --color-on-tertiary-fixed: #002020;
-  --color-on-tertiary-fixed-variant: #004f50;
 
   /* Error */
   --color-error: #ffb4ab;
@@ -68,7 +60,7 @@ Pixel-perfect recreation of the original Tailwind design
   --color-outline: #86957f;
   --color-outline-variant: #3c4b38;
 
-  /* Minecraft GUI specific */
+  /* Minecraft GUI */
   --mc-gui-bg: #c6c6c6;
   --mc-gui-text: #242424;
   --mc-gui-dark: #373737;
@@ -85,7 +77,7 @@ Pixel-perfect recreation of the original Tailwind design
   --mc-wood-light: #d2b48c;
   --mc-wood-dark: #4a2e12;
 
-  /* Spacing tokens */
+  /* Spacing */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -93,20 +85,18 @@ Pixel-perfect recreation of the original Tailwind design
   --space-xl: 2.5rem;
   --margin: 2rem;
   --margin-mobile: 1rem;
-  --gutter: 1rem;
-  --gutter-mobile: 0.75rem;
 
-  /* Border radius */
+  /* Radius */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-full: 9999px;
-  
+
   /* Typography */
   --font-headline: "Vazirmatn", sans-serif;
   --font-body: "Vazirmatn", sans-serif;
   --font-label: "Vazirmatn", sans-serif;
-  
+
   /* Shadows */
   --shadow-sm: 0 4px 0 0 rgba(0, 0, 0, 0.45);
   --shadow-md: 0 6px 0 0 rgba(0, 0, 0, 0.5);
@@ -114,10 +104,9 @@ Pixel-perfect recreation of the original Tailwind design
   --shadow-tooltip: 4px 4px 0 0 rgba(0, 0, 0, 0.85);
 }
 
-
 /* --------------------------------------------------------------------------
-2. Base / Reset
--------------------------------------------------------------------------- */
+   2. Base / Reset
+   -------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -140,47 +129,17 @@ body {
   line-height: 24px;
   font-weight: 400;
   color: var(--color-on-surface);
-  /* -webkit-user-select: none;
-  user-select: none; */
   direction: rtl;
 }
 
-main > :first-child {
-  margin-top: 0 !important;
-}
+main > :first-child { margin-top: 0 !important; }
+main > :last-child { margin-bottom: 0 !important; }
 
-main > :last-child {
-  margin-bottom: 0 !important;
-}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; margin: 0; padding: 0; }
 
-/* ::-webkit-scrollbar {
-  display: none;
-  } */
-  
-img {
-  max-width: 100%;
-  display: block;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
-ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Material Symbols */
 .material-symbols-outlined {
   font-family: "Material Symbols Outlined";
   font-weight: normal;
@@ -199,153 +158,7 @@ ul {
 }
 
 /* --------------------------------------------------------------------------
-   3. Typography Utilities
-   -------------------------------------------------------------------------- */
-.font-headline-xl {
-  font-family: var(--font-headline);
-  font-size: 40px;
-  line-height: 48px;
-  letter-spacing: -0.02em;
-  font-weight: 700;
-}
-
-.font-headline-lg {
-  font-family: var(--font-headline);
-  font-size: 32px;
-  line-height: 40px;
-  letter-spacing: -0.01em;
-  font-weight: 700;
-}
-
-.font-headline-md {
-  font-family: var(--font-headline);
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 600;
-}
-
-.font-headline-sm {
-  font-family: var(--font-headline);
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 600;
-}
-
-.font-body-lg {
-  font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 28px;
-  font-weight: 400;
-}
-
-.font-body-md {
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 24px;
-  font-weight: 400;
-}
-
-.font-body-sm {
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 400;
-}
-
-.font-label-lg {
-  font-family: var(--font-label);
-  font-size: 14px;
-  line-height: 18px;
-  letter-spacing: 0.04em;
-  font-weight: 700;
-}
-
-.font-label-md {
-  font-family: var(--font-label);
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.02em;
-  font-weight: 700;
-}
-
-.font-label-sm {
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-}
-
-/* --------------------------------------------------------------------------
-   4. Layout Utilities
-   -------------------------------------------------------------------------- */
-.container {
-  width: 100%;
-  max-width: 80rem; /* max-w-7xl */
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--margin);
-  padding-right: var(--margin);
-}
-
-.flex {
-  display: flex;
-}
-
-.flex-col {
-  flex-direction: column;
-}
-
-.flex-row {
-  flex-direction: row;
-}
-
-.items-center {
-  align-items: center;
-}
-
-.items-start {
-  align-items: flex-start;
-}
-
-.items-end {
-  align-items: flex-end;
-}
-
-.justify-between {
-  justify-content: space-between;
-}
-
-.justify-center {
-  justify-content: center;
-}
-
-.justify-end {
-  justify-content: flex-end;
-}
-
-.gap-xs { gap: var(--space-xs); }
-.gap-sm { gap: var(--space-sm); }
-.gap-md { gap: var(--space-md); }
-.gap-lg { gap: var(--space-lg); }
-.gap-xl { gap: var(--space-xl); }
-
-.w-full { width: 100%; }
-.h-full { height: 100%; }
-.min-h-screen { min-height: 100vh; }
-
-.relative { position: relative; }
-.absolute { position: absolute; }
-.fixed { position: fixed; }
-
-.overflow-hidden { overflow: hidden; }
-.pointer-events-none { pointer-events: none; }
-.select-none { user-select: none; }
-
-.hidden { display: none; }
-
-/* --------------------------------------------------------------------------
-   5. Header
+   3. Header
    -------------------------------------------------------------------------- */
 .site-header {
   position: fixed;
@@ -361,13 +174,12 @@ ul {
   box-shadow: var(--shadow-sm);
 }
 
-
 .header-inner {
-  height: 5rem; /* h-20 */
+  height: 5rem;
   width: 100%;
-  max-width: 80rem;          /* ← هم‌عرض با .content-container */
-  margin-left: auto;          /* ← وسط‌چین */
-  margin-right: auto;         /* ← وسط‌چین */
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
   padding-left: var(--margin);
   padding-right: var(--margin);
   display: flex;
@@ -411,18 +223,6 @@ ul {
   letter-spacing: 0.025em;
 }
 
-.logo-version {
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-  color: var(--color-on-surface-variant);
-  background-color: var(--color-surface-container-lowest);
-  padding: 0 0.25rem;
-  border: 1px solid var(--color-outline-variant);
-}
-
 .main-nav {
   display: none;
   align-items: center;
@@ -430,9 +230,7 @@ ul {
 }
 
 @media (min-width: 1280px) {
-  .main-nav {
-    display: flex;
-  }
+  .main-nav { display: flex; }
 }
 
 .nav-link {
@@ -461,6 +259,7 @@ ul {
   gap: var(--space-md);
 }
 
+/* Desktop search */
 .search-box {
   position: relative;
   display: none;
@@ -473,10 +272,8 @@ ul {
   padding: 0.25rem var(--space-sm);
 }
 
-@media (min-width: 768px) {
-  .search-box {
-    display: flex;
-  }
+@media (min-width: 1024px) {
+  .search-box { display: flex; }
 }
 
 .search-icon {
@@ -502,9 +299,7 @@ ul {
 }
 
 @media (min-width: 1024px) {
-  .search-input {
-    width: 16rem;
-  }
+  .search-input { width: 16rem; }
 }
 
 .search-hotkey {
@@ -519,12 +314,143 @@ ul {
   border: 1px solid var(--color-outline-variant);
 }
 
+/* Mobile/tablet header controls */
+.search-toggle,
+.mobile-blog-btn {
+  display: none;
+}
+
+.mobile-search {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-surface-container);
+  border-bottom: 3px solid var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-sm);
+  padding: 0.5rem 1rem;
+  z-index: 60;
+}
+
+.mobile-search.open {
+  display: block;
+}
+
+.mobile-search-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+}
+
+.mobile-search-inner .search-icon {
+  color: var(--color-outline);
+  font-size: 18px;
+}
+
+.mobile-search-input {
+  flex: 1;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  text-align: right;
+}
+
+.mobile-search-input::placeholder {
+  color: var(--color-outline-variant);
+}
+
+.mobile-search-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-surface-variant);
+  padding: 0.2rem;
+}
+
+.mobile-search-close .material-symbols-outlined {
+  font-size: 20px;
+}
+
+@media (max-width: 1023px) {
+  .search-box {
+    display: none !important;
+  }
+
+  .search-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: var(--color-surface-container-high);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 6px;
+    color: var(--color-on-surface);
+    transition: border-color 0.15s ease;
+  }
+
+  .search-toggle:hover,
+  .search-toggle:active {
+    border-color: var(--color-primary-fixed);
+    color: var(--color-primary-fixed);
+  }
+
+  .search-toggle .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .mobile-blog-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background-color: var(--color-surface-container-high);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-on-surface);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mobile-blog-btn:hover,
+  .mobile-blog-btn:active {
+    border-color: var(--color-primary-fixed);
+    color: var(--color-primary-fixed);
+  }
+
+  .mobile-blog-btn .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  .main-nav {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .search-toggle,
+  .mobile-blog-btn {
+    display: none;
+  }
+}
+
 /* --------------------------------------------------------------------------
-6. Main Content Area
--------------------------------------------------------------------------- */
+   4. Main Content Area
+   -------------------------------------------------------------------------- */
 .site-main {
   width: 100%;
-  padding-top: 5rem; /* pt-20 */
+  padding-top: 5rem;
   background-color: var(--color-background);
   min-height: 100vh;
 }
@@ -535,7 +461,6 @@ ul {
   width: 100%;
 }
 
-/* Ambient glow overlays */
 .hero-section-wrapper {
   position: relative;
   width: 100%;
@@ -579,7 +504,7 @@ ul {
 }
 
 /* --------------------------------------------------------------------------
-   7. Hero Section - Guide Simulator
+   5. Hero Section
    -------------------------------------------------------------------------- */
 .hero-grid {
   display: grid;
@@ -623,7 +548,6 @@ ul {
   }
 }
 
-/* Educational Overview Card */
 .overview-card {
   background-color: var(--color-surface-container);
   padding: var(--space-md);
@@ -665,9 +589,8 @@ ul {
 .overview-desc {
   font-family: var(--font-body);
   font-size: 13px;
-  line-height: 20px;
-  color: var(--color-on-surface-variant);
   line-height: 1.625;
+  color: var(--color-on-surface-variant);
 }
 
 .stats-grid {
@@ -700,7 +623,6 @@ ul {
 .stat-dot.primary { background-color: var(--color-primary-fixed); }
 .stat-dot.tertiary { background-color: var(--color-tertiary-fixed); }
 .stat-dot.secondary { background-color: var(--color-secondary-fixed); }
-.stat-dot.primary-dim { background-color: var(--color-primary-fixed-dim); }
 
 .tips-section {
   padding-top: var(--space-xs);
@@ -729,12 +651,11 @@ ul {
 .tips-list {
   font-family: var(--font-body);
   font-size: 13px;
-  line-height: 20px;
+  line-height: 1.625;
   color: var(--color-on-surface-variant);
   padding-right: var(--space-xs);
   list-style: disc;
   list-style-position: inside;
-  line-height: 1.625;
 }
 
 .tips-list li {
@@ -742,11 +663,11 @@ ul {
 }
 
 /* --------------------------------------------------------------------------
-   8. Minecraft Guide GUI
+   6. Minecraft Guide GUI
    -------------------------------------------------------------------------- */
 .guide-frame {
   width: 100%;
-  max-width: 42rem; /* max-w-2xl */
+  max-width: 42rem;
   background-color: var(--mc-gui-bg);
   color: var(--mc-gui-text);
   padding: 0.75rem;
@@ -815,11 +736,42 @@ ul {
   font-size: 18px;
 }
 
+.guide-back-btn {
+  background-color: var(--mc-gui-button);
+  color: var(--mc-gui-title);
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px solid var(--mc-gui-border-light);
+  border-right: 2px solid var(--mc-gui-border-light);
+  border-bottom: 2px solid var(--mc-gui-dark);
+  border-left: 2px solid var(--mc-gui-dark);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.guide-back-btn:hover {
+  background-color: var(--mc-gui-button-hover);
+}
+
+.guide-back-btn:active {
+  transform: translateY(1px);
+}
+
+.guide-back-btn .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.guide-back-btn[hidden] {
+  display: none !important;
+}
+
 .guide-grid-wrapper {
-  position: relative; 
-  background-color: var(--mc-gui-mid);
+  position: relative;
   background-color: #cccccc;
-  /* padding: 0.5rem; */
   border-top: 3px solid var(--mc-gui-dark);
   border-right: 3px solid var(--mc-gui-dark);
   border-bottom: 3px solid var(--mc-gui-border-light);
@@ -829,15 +781,15 @@ ul {
 }
 
 .guide-grid {
-    display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    grid-template-rows: repeat(4, minmax(0, 1fr));
-    gap: 1px;
-    direction: ltr;
-    width: 100%;
-    height: 100%;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  direction: ltr;
+  width: 100%;
+  height: 100%;
 }
-/* Slots */
+
 .sf-slot {
   position: relative;
   width: 100%;
@@ -874,24 +826,18 @@ ul {
   text-shadow: 1px 1px 0px #000;
 }
 
-/* Specific slot icon colors */
-.sf-slot .icon-brown { color: #8b5a2b !important; }
-.sf-slot .icon-cyan { color: #55ffff !important; }
-.sf-slot .icon-orange { color: #ffaa00 !important; }
-.sf-slot .icon-teal { color: #48f6f6 !important; }
-.sf-slot .icon-purple { color: #aa00aa !important; }
-.sf-slot .icon-green { color: #55ff55 !important; }
-.sf-slot .icon-pink { color: #ffc8f4 !important; }
-.sf-slot .icon-red { color: #ff5555 !important; }
-.sf-slot .icon-magenta { color: #ff55ff !important; }
-.sf-slot .icon-gray { color: #555555 !important; }
-.sf-slot .icon-lime { color: #33e43d !important; }
-.sf-slot .icon-light-cyan { color: #4df9f9 !important; }
-
-.slot-count.cyan { color: #55ffff !important; }
-.slot-count.orange { color: #ffaa00 !important; }
-.slot-count.pink { color: #ffc8f4 !important; }
-.slot-count.light-cyan { color: #4df9f9 !important; }
+.sf-slot .sf-icon {
+  width: 70%;
+  height: 70%;
+  max-width: 48px;
+  max-height: 48px;
+  min-width: 20px;
+  min-height: 20px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
 
 /* Pagination */
 .guide-pagination {
@@ -943,35 +889,7 @@ ul {
   color: #333333;
 }
 
-/* Helper indicators */
-.guide-helpers {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-sm);
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-  color: var(--color-on-surface-variant);
-}
-
-.helper-item {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.helper-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-}
-
-.helper-dot.primary { background-color: var(--color-primary-fixed); }
-.helper-dot.secondary { background-color: var(--color-secondary); }
-
-/* Tooltip (Minecraft Lore) */
+/* Tooltip */
 .minecraft-lore-box {
   position: absolute;
   z-index: 50;
@@ -1012,9 +930,8 @@ ul {
 .lore-desc {
   font-family: var(--font-body);
   font-size: 13px;
-  line-height: 20px;
-  color: #aaaaaa;
   line-height: 1.25;
+  color: #aaaaaa;
   margin-bottom: 0.5rem;
 }
 
@@ -1022,26 +939,20 @@ ul {
   padding-top: 0.4rem;
   border-top: 1px solid #373737;
   display: flex;
-  flex-direction: column; 
-  align-items: flex-start;  
-  gap: 4px;               
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   width: 100%;
 }
 
 .lore-energy-line {
-  color: #55ff55;         /* رنگ سبز ماینکرفت */
+  color: #55ff55;
   white-space: nowrap;
   font-family: var(--font-label);
   font-size: 11px;
   line-height: 1.5;
 }
 
-/* رنگ نارنجی برای اطلاعات بیشتر */
-.lore-more-text {
-  color: #ffaa00;
-}
-
-/* "اطلاعات بیشتر+" رنگ متفاوت */
 .lore-energy-line:last-child {
   color: #ffaa00;
 }
@@ -1050,9 +961,113 @@ ul {
   color: #55ff55;
 }
 
+/* Loading overlay */
+.guide-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(198, 198, 198, 0.75);
+  backdrop-filter: blur(2px);
+  pointer-events: all;
+}
+
+.guide-loading[hidden] {
+  display: none !important;
+}
+
+.guide-loading-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--mc-gui-bg);
+  padding: 1rem 1.5rem;
+  border-top: 3px solid var(--mc-gui-border-light);
+  border-right: 3px solid var(--mc-gui-border-light);
+  border-bottom: 4px solid var(--mc-gui-dark);
+  border-left: 4px solid var(--mc-gui-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.guide-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 4px solid var(--mc-gui-slot);
+  border-top-color: var(--mc-gui-dark);
+  border-radius: 50%;
+  animation: guide-spin 0.8s linear infinite;
+}
+
+@keyframes guide-spin {
+  to { transform: rotate(360deg); }
+}
+
+.guide-loading-text {
+  font-family: var(--font-label);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--mc-gui-title);
+}
+
+/* Empty state */
+.guide-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.guide-empty[hidden] {
+  display: none !important;
+}
+
+.guide-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--mc-gui-bg);
+  padding: 1.25rem 2rem;
+  border-top: 3px solid var(--mc-gui-border-light);
+  border-right: 3px solid var(--mc-gui-border-light);
+  border-bottom: 4px solid var(--mc-gui-dark);
+  border-left: 4px solid var(--mc-gui-dark);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  max-width: 90%;
+}
+
+.guide-empty-icon {
+  font-size: 36px;
+  color: var(--mc-gui-dark);
+  opacity: 0.7;
+}
+
+.guide-empty-title {
+  font-family: var(--font-headline);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--mc-gui-title);
+}
+
+.guide-empty-desc {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+  color: #555;
+}
 
 /* --------------------------------------------------------------------------
-   9. Blog / Articles Section
+   7. Blog / Articles Section
    -------------------------------------------------------------------------- */
 .blog-section {
   display: flex;
@@ -1098,11 +1113,10 @@ ul {
   font-family: var(--font-label);
   font-size: 14px;
   line-height: 18px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   font-weight: 700;
   color: var(--color-secondary-fixed);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .section-title {
@@ -1138,16 +1152,13 @@ ul {
 }
 
 @media (min-width: 768px) {
-  .archive-btn {
-    align-self: auto;
-  }
+  .archive-btn { align-self: auto; }
 }
 
 .archive-btn .material-symbols-outlined {
   font-size: 18px;
 }
 
-/* Blog Cards Grid */
 .blog-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1155,15 +1166,11 @@ ul {
 }
 
 @media (min-width: 768px) {
-  .blog-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 1024px) {
-  .blog-grid {
-    grid-template-columns: repeat(12, 1fr);
-  }
+  .blog-grid { grid-template-columns: repeat(12, 1fr); }
 }
 
 .article-card {
@@ -1179,20 +1186,10 @@ ul {
   justify-content: space-between;
 }
 
-.article-card.featured {
-  /* spans 8 cols on large */
-}
-
 @media (min-width: 1024px) {
-  .article-card.featured {
-    grid-column: span 8;
-  }
-  .article-card.side {
-    grid-column: span 4;
-  }
-  .article-card.half {
-    grid-column: span 6;
-  }
+  .article-card.featured { grid-column: span 8; }
+  .article-card.side { grid-column: span 4; }
+  .article-card.half { grid-column: span 6; }
 }
 
 .article-image-wrap {
@@ -1257,21 +1254,6 @@ ul {
 .badge-text.primary { color: var(--color-primary-fixed); }
 .badge-text.tertiary { color: var(--color-tertiary-fixed); }
 
-.article-meta-bottom {
-  position: absolute;
-  bottom: var(--space-sm);
-  left: var(--space-sm);
-  background-color: color-mix(in srgb, var(--color-surface-container-lowest) 90%, transparent);
-  padding: 0.25rem var(--space-sm);
-  border: 1px solid var(--color-outline-variant);
-  color: var(--color-on-surface-variant);
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-}
-
 .article-meta {
   display: flex;
   align-items: center;
@@ -1283,10 +1265,6 @@ ul {
   letter-spacing: 0.05em;
   font-weight: 700;
   margin-bottom: var(--space-xs);
-}
-
-.article-meta .version {
-  color: var(--color-secondary-fixed);
 }
 
 .article-title {
@@ -1306,9 +1284,8 @@ ul {
 .article-excerpt {
   font-family: var(--font-body);
   font-size: 15px;
-  line-height: 24px;
-  color: var(--color-on-surface-variant);
   line-height: 1.625;
+  color: var(--color-on-surface-variant);
   margin-bottom: var(--space-md);
 }
 
@@ -1362,7 +1339,7 @@ ul {
   font-size: 16px;
 }
 
-/* Compact article cards (nuclear / pvp) */
+/* Compact article cards */
 .article-card.compact .article-content {
   display: flex;
   flex-direction: column;
@@ -1388,9 +1365,7 @@ ul {
 }
 
 @media (min-width: 640px) {
-  .article-thumb {
-    width: 11rem;
-  }
+  .article-thumb { width: 11rem; }
 }
 
 .article-thumb img {
@@ -1409,45 +1384,6 @@ ul {
   flex-direction: column;
   gap: var(--space-xs);
   flex: 1;
-}
-
-.compact-badges {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.warning-badge {
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-  background-color: var(--color-error-container);
-  color: var(--color-on-error-container);
-  padding: 0.125rem 0.375rem;
-  border: 1px solid color-mix(in srgb, var(--color-error) 40%, transparent);
-}
-
-.pvp-badge {
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-  background-color: var(--color-secondary-container);
-  color: var(--color-on-secondary-container);
-  padding: 0.125rem 0.375rem;
-  border: 1px solid color-mix(in srgb, var(--color-secondary) 40%, transparent);
-}
-
-.compact-meta {
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-  color: var(--color-on-surface-variant);
 }
 
 .compact-title {
@@ -1526,7 +1462,7 @@ ul {
 }
 
 /* --------------------------------------------------------------------------
-   10. Community / Notification Board
+   8. Community / Notification Board
    -------------------------------------------------------------------------- */
 .community-board {
   background-color: var(--color-surface-container-low);
@@ -1606,9 +1542,7 @@ ul {
 }
 
 @media (min-width: 768px) {
-  .community-form {
-    width: auto;
-  }
+  .community-form { width: auto; }
 }
 
 .email-input-wrap {
@@ -1672,7 +1606,7 @@ ul {
 }
 
 /* --------------------------------------------------------------------------
-   11. Footer
+   9. Footer (دست‌نخورده — بعداً)
    -------------------------------------------------------------------------- */
 .site-footer {
   width: 100%;
@@ -1687,9 +1621,9 @@ ul {
 
 .footer-inner {
   width: 100%;
-  max-width: 80rem;          /* ← هم‌عرض با .content-container و .header-inner */
-  margin-left: auto;          /* ← وسط‌چین */
-  margin-right: auto;         /* ← وسط‌چین */
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
   padding-left: var(--margin);
   padding-right: var(--margin);
 }
@@ -1702,9 +1636,7 @@ ul {
 }
 
 @media (min-width: 768px) {
-  .footer-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+  .footer-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 .footer-brand {
@@ -1736,9 +1668,8 @@ ul {
 .footer-desc {
   font-family: var(--font-body);
   font-size: 13px;
-  line-height: 20px;
-  color: var(--color-on-surface-variant);
   line-height: 1.625;
+  color: var(--color-on-surface-variant);
 }
 
 .footer-col h4 {
@@ -1814,13 +1745,8 @@ ul {
   justify-content: space-between;
 }
 
-.social-btn.discord {
-  color: var(--color-secondary-fixed);
-}
-
-.social-btn.github {
-  color: var(--color-tertiary-fixed);
-}
+.social-btn.discord { color: var(--color-secondary-fixed); }
+.social-btn.github { color: var(--color-tertiary-fixed); }
 
 .social-btn .material-symbols-outlined {
   font-size: 16px;
@@ -1828,7 +1754,6 @@ ul {
 
 .footer-bottom {
   padding-top: var(--space-md);
-  border-top: 1px solid var(--color-outline-variant);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1843,19 +1768,11 @@ ul {
 }
 
 @media (min-width: 768px) {
-  .footer-bottom {
-    flex-direction: row;
-  }
-}
-
-.footer-status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
+  .footer-bottom { flex-direction: row; }
 }
 
 /* --------------------------------------------------------------------------
-   12. Responsive Adjustments (Mobile)
+   10. Responsive (Mobile)
    -------------------------------------------------------------------------- */
 @media (max-width: 767px) {
   :root {
@@ -1863,11 +1780,6 @@ ul {
   }
 
   .section-title {
-    font-size: 24px;
-    line-height: 32px;
-  }
-
-  .font-headline-lg {
     font-size: 24px;
     line-height: 32px;
   }
@@ -1881,217 +1793,79 @@ ul {
     max-width: 100%;
   }
 
-  /* .guide-grid {
-    gap: 0.25rem;
-  } */
+  .guide-title-text {
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 12rem;
+  }
+
+  .guide-title-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .guide-titlebar {
+    height: auto;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .guide-version-badge {
+    display: none;
+  }
+
+  .guide-grid-wrapper {
+    aspect-ratio: 6 / 6;
+  }
+
+  .guide-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    height: 100%;
+  }
+
+  .sf-slot {
+    aspect-ratio: 1 / 1;
+  }
+
+  .sf-slot .sf-icon {
+    width: 60%;
+    height: 60%;
+    max-width: 44px;
+    max-height: 44px;
+    min-width: 24px;
+    min-height: 24px;
+  }
 
   .sf-slot .material-symbols-outlined {
-    font-size: 18px;
+    font-size: 24px;
+  }
+
+  .sf-slot .slot-count {
+    font-size: 10px;
+    right: 0.25rem;
+    bottom: 0.125rem;
   }
 }
 
-/* --------------------------------------------------------------------------
-   13. Utility helpers for specific one-off cases
-   -------------------------------------------------------------------------- */
-.text-primary { color: var(--color-primary); }
-.text-primary-fixed { color: var(--color-primary-fixed); }
-.text-primary-fixed-dim { color: var(--color-primary-fixed-dim); }
-.text-secondary-fixed { color: var(--color-secondary-fixed); }
-.text-tertiary-fixed { color: var(--color-tertiary-fixed); }
-.text-on-surface { color: var(--color-on-surface); }
-.text-on-surface-variant { color: var(--color-on-surface-variant); }
-.text-error { color: var(--color-error); }
+@media (max-width: 380px) {
+  .guide-title-text {
+    max-width: 8rem;
+    font-size: 12px;
+  }
 
-.bg-surface-container { background-color: var(--color-surface-container); }
-.bg-surface-container-lowest { background-color: var(--color-surface-container-lowest); }
-.bg-surface-container-high { background-color: var(--color-surface-container-high); }
-
-.leading-relaxed { line-height: 1.625; }
-.leading-tight { line-height: 1.25; }
-
-.tracking-wide { letter-spacing: 0.025em; }
-.tracking-tight { letter-spacing: -0.025em; }
-.tracking-wider { letter-spacing: 0.05em; }
-
-.uppercase { text-transform: uppercase; }
-
-.transition-colors {
-  transition-property: color, background-color, border-color;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-}
-
-.transition-transform {
-  transition-property: transform;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-}
-
-.group:hover .group-hover-scale {
-  transform: scale(1.05);
-}
-
-.minecraft-lore-box {
-    pointer-events: none;
-}
-
-.sf-slot .sf-icon {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  image-rendering: pixelated;      /* برای تکسچرهای ماینکرفت */
-  image-rendering: crisp-edges;
-  pointer-events: none;
-}
-
-/* در حالت موبایل کمی کوچک‌تر */
-@media (max-width: 767px) {
   .sf-slot .sf-icon {
-    width: 22px;
-    height: 22px;
+    width: 55%;
+    height: 55%;
+    min-width: 20px;
+    min-height: 20px;
+  }
+
+  .sf-slot .material-symbols-outlined {
+    font-size: 20px;
   }
 }
-
-
-.guide-back-btn {
-  background-color: var(--mc-gui-button);
-  color: var(--mc-gui-title);
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-top: 2px solid var(--mc-gui-border-light);
-  border-right: 2px solid var(--mc-gui-border-light);
-  border-bottom: 2px solid var(--mc-gui-dark);
-  border-left: 2px solid var(--mc-gui-dark);
-  cursor: pointer;
-  padding: 0;
-}
-
-.guide-back-btn:hover {
-  background-color: var(--mc-gui-button-hover);
-}
-
-.guide-back-btn:active {
-  transform: translateY(1px);
-}
-
-.guide-back-btn .material-symbols-outlined {
-  font-size: 18px;
-}
-
-.guide-back-btn[hidden] {
-    display: none !important;
-}
-
-/* --------------------------------------------------------------------------
-   Loading Overlay
-   -------------------------------------------------------------------------- */
-.guide-loading {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(198, 198, 198, 0.75); /* همون --mc-gui-bg با شفافیت */
-  backdrop-filter: blur(2px);
-  pointer-events: all;
-}
-
-.guide-loading[hidden] {
-  display: none !important;
-}
-
-.guide-loading-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  background-color: var(--mc-gui-bg);
-  padding: 1rem 1.5rem;
-  border-top: 3px solid var(--mc-gui-border-light);
-  border-right: 3px solid var(--mc-gui-border-light);
-  border-bottom: 4px solid var(--mc-gui-dark);
-  border-left: 4px solid var(--mc-gui-dark);
-  box-shadow: var(--shadow-md);
-}
-
-.guide-loading-spinner {
-  width: 32px;
-  height: 32px;
-  border: 4px solid var(--mc-gui-slot);
-  border-top-color: var(--mc-gui-dark);
-  border-radius: 50%;
-  animation: guide-spin 0.8s linear infinite;
-}
-
-@keyframes guide-spin {
-  to { transform: rotate(360deg); }
-}
-
-.guide-loading-text {
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-  color: var(--mc-gui-title);
-}
-
-
-/* --------------------------------------------------------------------------
-   Empty State
-   -------------------------------------------------------------------------- */
-.guide-empty {
-  position: absolute;
-  inset: 0;
-  z-index: 15;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.guide-empty[hidden] {
-  display: none !important;
-}
-
-.guide-empty-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: var(--mc-gui-bg);
-  padding: 1.25rem 2rem;
-  border-top: 3px solid var(--mc-gui-border-light);
-  border-right: 3px solid var(--mc-gui-border-light);
-  border-bottom: 4px solid var(--mc-gui-dark);
-  border-left: 4px solid var(--mc-gui-dark);
-  box-shadow: var(--shadow-md);
-  text-align: center;
-  max-width: 90%;
-}
-
-.guide-empty-icon {
-  font-size: 36px;
-  color: var(--mc-gui-dark);
-  opacity: 0.7;
-}
-
-.guide-empty-title {
-  font-family: var(--font-headline);
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 700;
-  color: var(--mc-gui-title);
-}
-
-.guide-empty-desc {
-  font-family: var(--font-body);
-  font-size: 12px;
-  line-height: 18px;
-  color: #555;
-}
-

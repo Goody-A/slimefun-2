@@ -1,6 +1,5 @@
 /* ==========================================================================
    Slimefun Academy - Item Documentation Page
-   Pure Vanilla CSS Conversion (Pixel-perfect)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -108,15 +107,11 @@ body {
   line-height: 24px;
   font-weight: 400;
   color: var(--color-on-surface);
-  /* -webkit-user-select: none;
-  user-select: none; */
   direction: rtl;
 }
 
 main > :first-child { margin-top: 0 !important; }
 main > :last-child { margin-bottom: 0 !important; }
-
-/* ::-webkit-scrollbar { display: none; } */
 
 img { max-width: 100%; display: block; }
 a { text-decoration: none; color: inherit; }
@@ -237,13 +232,12 @@ h1, h2, h3, h4 { margin: 0; }
   box-shadow: var(--shadow-header);
 }
 
-
 .header-inner {
-  height: 5rem; /* h-20 */
+  height: 5rem;
   width: 100%;
-  max-width: 80rem;          /* ← هم‌عرض با .content-container */
-  margin-left: auto;          /* ← وسط‌چین */
-  margin-right: auto;         /* ← وسط‌چین */
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
   padding-left: var(--margin);
   padding-right: var(--margin);
   display: flex;
@@ -305,7 +299,7 @@ h1, h2, h3, h4 { margin: 0; }
   gap: var(--space-xs);
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .main-nav { display: flex; }
 }
 
@@ -323,12 +317,23 @@ h1, h2, h3, h4 { margin: 0; }
   color: var(--color-primary-fixed);
 }
 
+.nav-link.active,
+.nav-link[aria-current="page"] {
+  background-color: var(--color-surface-container-highest);
+  color: var(--color-primary-fixed-dim);
+  border-top: 2px solid var(--color-primary-fixed);
+  border-right: 2px solid var(--color-primary-fixed);
+  border-bottom: 2px solid var(--color-surface-container-lowest);
+  border-left: 2px solid var(--color-surface-container-lowest);
+}
+
 .header-right {
   display: flex;
   align-items: center;
   gap: var(--space-md);
 }
 
+/* Desktop search box */
 .search-box {
   position: relative;
   display: none;
@@ -341,7 +346,7 @@ h1, h2, h3, h4 { margin: 0; }
   padding: 0.25rem var(--space-sm);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .search-box { display: flex; }
 }
 
@@ -381,6 +386,140 @@ h1, h2, h3, h4 { margin: 0; }
   background-color: var(--color-surface-container-high);
   padding: 0.125rem 0.25rem;
   border: 1px solid var(--color-outline-variant);
+}
+
+/* Mobile search toggle + blog button (hidden on desktop) */
+.search-toggle,
+.mobile-blog-btn {
+  display: none;
+}
+
+/* Mobile search panel */
+.mobile-search {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-surface-container);
+  border-bottom: 3px solid var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-header);
+  padding: 0.5rem 1rem;
+  z-index: 60;
+}
+
+.mobile-search.open {
+  display: block;
+}
+
+.mobile-search-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+}
+
+.mobile-search-inner .search-icon {
+  color: var(--color-outline);
+  font-size: 18px;
+}
+
+.mobile-search-input {
+  flex: 1;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  text-align: right;
+}
+
+.mobile-search-input::placeholder {
+  color: var(--color-outline-variant);
+}
+
+.mobile-search-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-surface-variant);
+  padding: 0.2rem;
+}
+
+.mobile-search-close .material-symbols-outlined {
+  font-size: 20px;
+}
+
+/* Mobile & tablet header state */
+@media (max-width: 1023px) {
+  .search-box {
+    display: none !important;
+  }
+
+  .search-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: var(--color-surface-container-high);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 6px;
+    color: var(--color-on-surface);
+    transition: border-color 0.15s ease;
+  }
+
+  .search-toggle:hover,
+  .search-toggle:active {
+    border-color: var(--color-primary-fixed);
+    color: var(--color-primary-fixed);
+  }
+
+  .search-toggle .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .mobile-blog-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background-color: var(--color-surface-container-high);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-on-surface);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mobile-blog-btn:hover,
+  .mobile-blog-btn:active {
+    border-color: var(--color-primary-fixed);
+    color: var(--color-primary-fixed);
+  }
+
+  .mobile-blog-btn .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  .main-nav {
+    display: none;
+  }
+}
+
+/* Desktop: hide mobile controls */
+@media (min-width: 1024px) {
+  .search-toggle,
+  .mobile-blog-btn {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -566,8 +705,6 @@ h1, h2, h3, h4 { margin: 0; }
   font-weight: 700;
   color: var(--color-outline);
   text-transform: uppercase;
-  font-family: var(--font-label);
-  letter-spacing: 0.05em;
 }
 
 .item-persian-name {
@@ -576,7 +713,6 @@ h1, h2, h3, h4 { margin: 0; }
   line-height: 24px;
   font-weight: 700;
   color: var(--color-tertiary-fixed);
-  font-family: var(--font-label);
   letter-spacing: -0.025em;
 }
 
@@ -660,7 +796,6 @@ h1, h2, h3, h4 { margin: 0; }
   }
 }
 
-/* Main Article Column */
 .article-column {
   background-color: var(--color-surface-container);
   padding: var(--space-xl);
@@ -696,8 +831,6 @@ h1, h2, h3, h4 { margin: 0; }
   font-weight: 700;
   color: var(--color-tertiary-fixed);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-label);
 }
 
 .article-meta {
@@ -729,147 +862,6 @@ h1, h2, h3, h4 { margin: 0; }
   font-weight: 700;
   color: var(--color-primary);
   margin-top: 0.5rem;
-}
-
-/* Article Body */
-.article-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  color: var(--color-on-surface);
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 24px;
-  font-weight: 400;
-  line-height: 1.625;
-}
-
-.article-body .lead {
-  font-size: 18px;
-  line-height: 28px;
-  line-height: 1.625;
-}
-
-.article-heading {
-  font-family: var(--font-headline);
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 600;
-  color: var(--color-primary);
-  margin-top: var(--space-lg);
-  margin-bottom: var(--space-sm);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.heading-bar {
-  width: 0.5rem;
-  height: 1rem;
-  flex-shrink: 0;
-}
-
-.heading-bar.primary { background-color: var(--color-primary-fixed); }
-.heading-bar.tertiary { background-color: var(--color-tertiary-fixed); }
-
-/* Callout Box */
-.callout {
-  background-color: var(--color-surface-container-lowest);
-  padding: var(--space-md);
-  box-shadow: var(--shadow-md);
-  margin-top: var(--space-md);
-  margin-bottom: var(--space-md);
-  position: relative;
-  overflow: hidden;
-}
-
-.callout-bar {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 0.375rem;
-  height: 100%;
-  background-color: var(--color-primary-fixed);
-}
-
-.callout-content {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm);
-}
-
-.callout-content .material-symbols-outlined {
-  color: var(--color-primary-fixed);
-  font-size: 24px;
-  flex-shrink: 0;
-}
-
-.callout-title {
-  font-family: var(--font-headline);
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 700;
-  color: var(--color-primary-fixed);
-  margin-bottom: 0.25rem;
-}
-
-.callout-text {
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--color-on-surface-variant);
-  line-height: 1.5;
-}
-
-/* Checklist */
-.checklist {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-right: var(--space-sm);
-  font-size: 15px;
-  line-height: 24px;
-  color: var(--color-on-surface-variant);
-}
-
-.checklist-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.checklist-dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  background-color: var(--color-tertiary-fixed);
-  flex-shrink: 0;
-}
-
-/* Blockquote */
-.article-quote {
-  background-color: var(--color-surface-container-lowest);
-  padding: var(--space-md);
-  margin-top: var(--space-md);
-  margin-bottom: var(--space-md);
-  box-shadow: var(--shadow-md);
-  color: var(--color-on-surface);
-  border-right: 4px solid var(--color-primary-fixed);
-  font-style: italic;
-  font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 28px;
-}
-
-.quote-author {
-  display: block;
-  margin-top: 0.5rem;
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-  color: var(--color-primary-fixed);
-  font-style: normal;
 }
 
 /* --------------------------------------------------------------------------
@@ -935,7 +927,6 @@ h1, h2, h3, h4 { margin: 0; }
   background-color: var(--color-surface-container-lowest);
   padding: 0.125rem 0.5rem;
   border: 1px solid var(--color-outline-variant);
-  font-family: var(--font-label);
 }
 
 .sidebar-badge.primary { color: var(--color-primary-fixed); }
@@ -998,27 +989,6 @@ h1, h2, h3, h4 { margin: 0; }
   font-weight: 700;
 }
 
-.energy-footer {
-  margin-top: var(--space-sm);
-  background-color: var(--color-surface-container-high);
-  padding: 0.25rem var(--space-sm);
-  border: 1px solid var(--color-outline-variant);
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-  color: var(--color-on-surface-variant);
-}
-
-.energy-footer .material-symbols-outlined {
-  color: var(--color-primary-fixed);
-  font-size: 16px;
-}
-
 /* Enchantments */
 .enchants-intro {
   font-family: var(--font-body);
@@ -1071,7 +1041,6 @@ h1, h2, h3, h4 { margin: 0; }
   letter-spacing: 0.02em;
   font-weight: 700;
   color: var(--color-secondary-fixed);
-  font-family: var(--font-label);
 }
 
 .enchant-levels {
@@ -1098,7 +1067,6 @@ h1, h2, h3, h4 { margin: 0; }
   font-size: 10px;
 }
 
-/* Enchant Tooltip */
 .enchant-tooltip {
   position: absolute;
   z-index: 50;
@@ -1146,16 +1114,8 @@ h1, h2, h3, h4 { margin: 0; }
 .enchant-tooltip-desc {
   font-family: var(--font-body);
   font-size: 13px;
-  line-height: 20px;
-  color: var(--color-on-surface);
   line-height: 1.5;
-}
-
-.enchant-tooltip-bonus {
-  margin-top: 0.25rem;
-  font-size: 11px;
-  color: var(--color-primary-fixed);
-  font-family: var(--font-label);
+  color: var(--color-on-surface);
 }
 
 /* --------------------------------------------------------------------------
@@ -1174,143 +1134,15 @@ h1, h2, h3, h4 { margin: 0; }
 
 .footer-inner {
   width: 100%;
-  max-width: 80rem;          /* ← هم‌عرض با .content-container و .header-inner */
-  margin-left: auto;          /* ← وسط‌چین */
-  margin-right: auto;         /* ← وسط‌چین */
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
   padding-left: var(--margin);
   padding-right: var(--margin);
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-lg);
-}
-
-@media (min-width: 768px) {
-  .footer-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
-.footer-logo {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.footer-logo-dot {
-  width: 0.75rem;
-  height: 0.75rem;
-  background-color: var(--color-primary-fixed);
-}
-
-.footer-logo-text {
-  font-family: var(--font-headline);
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 600;
-  color: var(--color-primary);
-}
-
-.footer-desc {
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--color-on-surface-variant);
-  line-height: 1.625;
-}
-
-.footer-col h4 {
-  font-family: var(--font-headline);
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 600;
-  color: var(--color-primary);
-  margin-bottom: var(--space-md);
-  border-bottom: 1px solid var(--color-outline-variant);
-  padding-bottom: var(--space-xs);
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--color-on-surface-variant);
-}
-
-.footer-links a {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  transition: color 0.15s ease;
-}
-
-.footer-links a:hover {
-  color: var(--color-primary);
-}
-
-.footer-link-dot {
-  width: 0.25rem;
-  height: 0.25rem;
-  background-color: var(--color-primary-fixed);
-}
-
-.footer-link-dot.tertiary {
-  background-color: var(--color-tertiary-fixed);
-}
-
-.footer-community-text {
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--color-on-surface-variant);
-  margin-bottom: var(--space-sm);
-}
-
-.footer-social {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  font-family: var(--font-label);
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.02em;
-  font-weight: 700;
-}
-
-.social-btn {
-  background-color: var(--color-surface-container);
-  padding: var(--space-xs) var(--space-md);
-  border-top: 1px solid var(--color-outline);
-  border-right: 1px solid var(--color-outline);
-  border-bottom: 2px solid var(--color-surface-container-lowest);
-  border-left: 2px solid var(--color-surface-container-lowest);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.social-btn.discord { color: var(--color-secondary-fixed); }
-.social-btn.github { color: var(--color-tertiary-fixed); }
-
-.social-btn .material-symbols-outlined {
-  font-size: 16px;
-}
-
 .footer-bottom {
   padding-top: var(--space-md);
-  border-top: 1px solid var(--color-outline-variant);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1330,23 +1162,12 @@ h1, h2, h3, h4 { margin: 0; }
   }
 }
 
-.footer-status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-}
-
 /* --------------------------------------------------------------------------
-   11. Responsive
+   11. Responsive (general)
    -------------------------------------------------------------------------- */
 @media (max-width: 767px) {
   :root {
     --margin: var(--margin-mobile);
-  }
-
-  .item-persian-title {
-    font-size: 28px;
-    line-height: 36px;
   }
 
   .item-english-title {
@@ -1364,7 +1185,7 @@ h1, h2, h3, h4 { margin: 0; }
   }
 
   .item-titles {
-    min-width: 0; /* important for flex children to shrink */
+    min-width: 0;
     flex: 1;
   }
 
@@ -1394,24 +1215,19 @@ h1, h2, h3, h4 { margin: 0; }
   }
 }
 
-/* ==========================================================================
-   14. Crafting Recipe Section
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   12. Crafting Recipe Section
+   -------------------------------------------------------------------------- */
 .crafting-section {
   width: 100%;
   margin-top: var(--space-xl);
   background-color: var(--color-surface-container);
   border: 1px solid var(--color-surface-container-highest);
-  padding: var(--space-xl);
+  padding: var(--space-lg);
   box-shadow: var(--shadow-xl);
 }
 
 .crafting-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
   margin-bottom: var(--space-md);
   padding-bottom: var(--space-sm);
   border-bottom: 1px solid var(--color-surface-container-high);
@@ -1432,236 +1248,226 @@ h1, h2, h3, h4 { margin: 0; }
 
 .crafting-title {
   font-family: var(--font-headline);
-  font-size: 24px;
-  line-height: 32px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--color-primary);
 }
 
-.crafting-device {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.recipe-card {
   background-color: var(--color-surface-container-lowest);
-  border: 1px solid var(--color-outline-variant);
-  padding: var(--space-xs) var(--space-md);
-}
-
-.crafting-device .material-symbols-outlined {
-  color: var(--color-tertiary-fixed);
-  font-size: 18px;
-}
-
-.crafting-device-label {
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--color-on-surface-variant);
-}
-
-.crafting-device-name {
-  font-family: var(--font-label);
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.02em;
-  font-weight: 700;
-  color: var(--color-tertiary-fixed);
-}
-
-/* --------------------------------------------------------------------------
-   Crafting Station (Required Device) Card
-   -------------------------------------------------------------------------- */
-.crafting-station-card {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background-color: var(--color-surface-container-lowest);
-  border: 1px solid var(--color-outline-variant);
-  padding: 0.5rem 0.75rem;
-  flex-wrap: wrap;
-}
-
-.crafting-station-card .crafting-device-label {
-  font-family: var(--font-body);
-  font-size: 13px;
-  color: var(--color-on-surface-variant);
-  white-space: nowrap;
-}
-
-.crafting-station-arrow {
-  color: var(--color-tertiary-fixed);
-  display: flex;
-  align-items: center;
-}
-
-.crafting-station-arrow .material-symbols-outlined {
-  font-size: 20px;
-}
-
-.crafting-station-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: var(--color-surface-container);
   border: 1px solid var(--color-surface-container-highest);
-  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  padding: var(--space-md);
+}
+
+/* Recipe list — grid layout */
+.recipe-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .recipe-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recipe-list > .recipe-card:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .recipe-list > .recipe-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Meta row */
+.recipe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px dashed var(--color-outline-variant);
+}
+
+.recipe-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-on-surface);
+}
+
+.recipe-name .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--color-tertiary-fixed);
+}
+
+.recipe-station {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  text-decoration: none;
-  color: inherit;
+  max-width: 100%;
 }
 
-.crafting-station-item:hover {
+.recipe-station:hover {
   border-color: var(--color-primary-fixed);
-  box-shadow: 0 0 8px rgba(85, 255, 85, 0.25);
+  box-shadow: 0 0 8px rgba(85, 255, 85, 0.2);
 }
 
-.crafting-station-icon {
-  width: 2rem;
-  height: 2rem;
+.recipe-station-icon {
+  width: 2.25rem;
+  height: 2.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: var(--color-surface-container-lowest);
   border: 1px solid var(--color-outline-variant);
+  border-radius: 5px;
   flex-shrink: 0;
 }
 
-.crafting-station-icon .craft-item-icon {
-  width: 24px;
-  height: 24px;
+.recipe-station-icon img {
+  width: 26px;
+  height: 26px;
+  image-rendering: pixelated;
+  object-fit: contain;
 }
 
-.crafting-station-icon .material-symbols-outlined {
-  font-size: 18px;
+.recipe-station-icon .material-symbols-outlined {
+  font-size: 20px;
   color: var(--color-tertiary-fixed);
 }
 
-.crafting-station-texts {
+.recipe-station-text {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.crafting-station-name {
+.recipe-station-fa {
   font-family: var(--font-headline);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--color-tertiary-fixed);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 140px;
 }
 
-.crafting-station-en {
+.recipe-station-en {
   font-family: var(--font-label);
   font-size: 10px;
-  color: var(--color-on-surface-variant);
   letter-spacing: 0.02em;
+  color: var(--color-on-surface-variant);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 140px;
 }
 
-@media (max-width: 480px) {
-  .crafting-station-card {
-    width: 100%;
-  }
-  .crafting-station-name,
-  .crafting-station-en {
-    max-width: 180px;
-  }
-}
-
-
-/* Outer frame with deep inset */
-.crafting-frame {
-  background-color: var(--color-surface-container-lowest);
-  border: 2px solid var(--color-surface-container-highest);
-  padding: var(--space-lg);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
-}
-
-.crafting-frame-extra {
-  margin-top: var(--space-lg);
-}
-
-.crafting-layout {
+/* Body */
+.recipe-body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-xl);
-  padding-top: var(--space-md);
-  padding-bottom: var(--space-md);
+  gap: var(--space-lg);
 }
 
-@media (min-width: 768px) {
-  .crafting-layout {
+@media (min-width: 640px) {
+  .recipe-body {
     flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-lg);
   }
 }
 
-/* 3x3 crafting table background */
-.craft-grid-wrapper {
-  position: relative;
-  background-color: color-mix(in srgb, var(--color-surface-container-highest) 60%, transparent);
+/* 9-slot grid */
+.recipe-grid-wrap {
+  background-color: color-mix(in srgb, var(--color-surface-container-highest) 55%, #3a3a3f);
   border: 2px solid var(--color-surface-container-highest);
-  padding: 0.75rem;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+  border-radius: 8px;
+  padding: 0.6rem;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-.craft-grid {
+.recipe-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.375rem;
-  direction: ltr; /* slot 1 = top-left even on RTL pages */
+  gap: 0.35rem;
+  direction: ltr;
 }
 
-/* Individual inventory-style slots */
-.craft-slot {
+.recipe-slot {
   position: relative;
-  width: 4rem;
-  height: 4rem;
-  background-color: var(--color-surface-container-lowest);
-  border: 2px solid var(--color-outline-variant);
+  width: 3.5rem;
+  height: 3.5rem;
+  background-color: #4a4a52;
+  border: 2px solid #6b6b78;
+  border-radius: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: border-color 0.15s ease;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-.craft-slot:hover {
+.recipe-slot:hover {
   border-color: var(--color-primary-fixed);
 }
 
-.craft-slot .material-symbols-outlined {
-  font-size: 32px;
-  line-height: 1;
+.recipe-slot-link {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
 }
 
-.craft-slot .icon-tertiary { color: var(--color-tertiary-fixed); }
-.craft-slot .icon-secondary { color: var(--color-secondary-fixed); }
-.craft-slot .icon-primary { color: var(--color-primary-fixed); }
-.craft-slot .icon-outline { color: var(--color-outline); }
+.recipe-slot-icon {
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  transition: transform 0.15s ease;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.15));
+}
 
-.craft-slot-count {
+.recipe-slot:hover .recipe-slot-icon {
+  transform: scale(1.2);
+}
+
+.recipe-slot .material-symbols-outlined {
+  font-size: 28px;
+  color: var(--color-tertiary-fixed);
+}
+
+.recipe-slot-count {
   position: absolute;
-  bottom: 0.25rem;
-  left: 0.375rem;
+  bottom: 2px;
+  left: 4px;
   font-family: var(--font-label);
   font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
   font-weight: 700;
-  color: var(--color-primary);
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
 }
 
-/* Hover tooltip on each slot */
-.craft-tooltip {
+/* Tooltip */
+.recipe-tooltip {
   position: absolute;
   z-index: 50;
   bottom: 100%;
@@ -1670,229 +1476,169 @@ h1, h2, h3, h4 { margin: 0; }
   margin-bottom: 0.5rem;
   display: none;
   flex-direction: column;
-  width: 12rem;
+  width: 11rem;
   background-color: var(--color-surface-container-lowest);
   border: 2px solid var(--color-surface-container-high);
+  border-radius: 6px;
   padding: 0.5rem;
   box-shadow: var(--shadow-xl);
   pointer-events: none;
   text-align: right;
 }
 
-.craft-slot:hover .craft-tooltip {
+.recipe-slot:hover .recipe-tooltip {
   display: flex;
 }
 
-.craft-tooltip-name {
+.recipe-tooltip-name {
   font-family: var(--font-label);
   font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
   font-weight: 700;
+  color: var(--color-tertiary-fixed);
 }
 
-.craft-tooltip-name.tertiary { color: var(--color-tertiary-fixed); }
-.craft-tooltip-name.secondary { color: var(--color-secondary-fixed); }
-.craft-tooltip-name.primary { color: var(--color-primary-fixed); }
-.craft-tooltip-name.default { color: var(--color-on-surface); }
-
-.craft-tooltip-desc {
+.recipe-tooltip-fa {
   font-size: 11px;
   color: var(--color-on-surface-variant);
-  margin-top: 0.125rem;
-  line-height: 1.4;
+  margin-top: 2px;
 }
 
-/* Direction arrow between grid and output */
-.craft-arrow {
+.recipe-tooltip-link {
+  font-size: 10px;
+  color: #ffaa00;
+  font-weight: 700;
+  margin-top: 3px;
+  text-decoration: underline;
+}
+
+/* Arrow */
+.recipe-arrow {
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
   color: var(--color-primary-fixed);
-}
-
-@media (min-width: 768px) {
-  .craft-arrow {
-    flex-direction: column;
-  }
-}
-
-.craft-arrow .material-symbols-outlined {
-  font-size: 32px;
-}
-
-.craft-arrow-label {
-  font-family: var(--font-label);
-  font-size: 11px;
-  color: var(--color-on-surface-variant);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-/* Output result slot */
-.craft-output {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.craft-output-slot {
-  position: relative;
-  width: 5rem;
-  height: 5rem;
-  background-color: var(--color-surface-container-lowest);
-  border: 2px solid var(--color-primary-fixed);
-  box-shadow: 0 0 12px rgba(85, 255, 85, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.craft-output-slot .material-symbols-outlined {
-  font-size: 40px;
-  color: var(--color-tertiary-fixed);
-  line-height: 1;
-}
-
-.craft-output-count {
-  position: absolute;
-  bottom: 0.25rem;
-  left: 0.5rem;
-  font-family: var(--font-label);
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.02em;
-  font-weight: 700;
-  color: var(--color-primary-fixed);
-}
-
-.craft-output-tooltip {
-  position: absolute;
-  z-index: 50;
-  bottom: 100%;
-  right: 50%;
-  transform: translateX(50%);
-  margin-bottom: 0.5rem;
-  display: none;
-  flex-direction: column;
-  width: 14rem;
-  background-color: var(--color-surface-container-lowest);
-  border: 2px solid var(--color-primary-fixed);
-  padding: 0.5rem;
-  box-shadow: var(--shadow-xl);
-  pointer-events: none;
-  text-align: right;
-}
-
-.craft-output-slot:hover .craft-output-tooltip {
-  display: flex;
-}
-
-.craft-output-tooltip-name {
-  font-family: var(--font-label);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.craft-output-tooltip-desc {
-  font-size: 11px;
-  color: var(--color-tertiary-fixed);
-  margin-top: 0.125rem;
-}
-
-.craft-output-tooltip-note {
-  margin-top: 0.25rem;
-  font-size: 10px;
-  color: var(--color-primary-fixed);
-  border-top: 1px solid var(--color-outline-variant);
-  padding-top: 0.25rem;
-  font-family: var(--font-label);
-}
-
-.craft-output-badge {
-  background-color: var(--color-surface-container-high);
-  padding: 0.125rem 0.5rem;
-  border: 1px solid var(--color-outline-variant);
-  font-family: var(--font-label);
-  font-size: 11px;
-  color: var(--color-primary-fixed);
-}
-
-/* Bottom meta row */
-.crafting-meta {
-  margin-top: var(--space-md);
-  padding-top: var(--space-xs);
-  border-top: 1px solid var(--color-surface-container-high);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--color-on-surface-variant);
-  gap: 0.5rem;
-}
-
-.crafting-meta-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.crafting-meta-dot {
-  width: 0.375rem;
-  height: 0.375rem;
   flex-shrink: 0;
 }
 
-.crafting-meta-dot.primary { background-color: var(--color-primary-fixed); }
-.crafting-meta-dot.tertiary { background-color: var(--color-tertiary-fixed); }
-
-.crafting-meta strong {
-  color: var(--color-on-surface);
-  font-weight: 700;
+.recipe-arrow .material-symbols-outlined {
+  font-size: 28px;
 }
 
-.crafting-meta .mono {
-  color: var(--color-primary-fixed);
+@media (max-width: 639px) {
+  .recipe-arrow .material-symbols-outlined {
+    transform: rotate(-90deg);
+  }
+}
+
+/* Output */
+.recipe-output {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recipe-output-slot {
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+  background-color: #4a4a52;
+  border: 2px solid var(--color-primary-fixed);
+  border-radius: 8px;
+  box-shadow: 0 0 14px rgba(85, 255, 85, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recipe-output-slot .recipe-slot-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.recipe-output-slot .material-symbols-outlined {
+  font-size: 36px;
+  color: var(--color-tertiary-fixed);
+}
+
+.recipe-output-count {
+  position: absolute;
+  bottom: 3px;
+  left: 5px;
   font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary-fixed);
+  text-shadow: 0 1px 2px #000;
 }
 
-/* Mobile adjustments for crafting */
-@media (max-width: 767px) {
+/* Crafting — mobile */
+@media (max-width: 639px) {
   .crafting-section {
     padding: var(--space-md);
   }
-  .craft-slot {
-    width: 3.25rem;
-    height: 3.25rem;
+
+  .crafting-title {
+    font-size: 19px;
   }
-  .craft-slot .material-symbols-outlined {
-    font-size: 24px;
+
+  .recipe-card {
+    padding: 0.75rem;
   }
-  .craft-output-slot {
-    width: 4rem;
-    height: 4rem;
+
+  .recipe-meta {
+    gap: 0.5rem;
   }
-  .craft-output-slot .material-symbols-outlined {
-    font-size: 32px;
+
+  .recipe-station,
+  .recipe-name {
+    width: 100%;
+  }
+
+  .recipe-body {
+    gap: 0.75rem;
+  }
+
+  .recipe-slot {
+    width: clamp(36px, 11vw, 48px);
+    height: clamp(36px, 11vw, 48px);
+  }
+
+  .recipe-slot-icon {
+    width: clamp(22px, 7vw, 30px);
+    height: clamp(22px, 7vw, 30px);
+  }
+
+  .recipe-grid-wrap {
+    padding: 0.4rem;
+  }
+
+  .recipe-output-slot {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .recipe-output-slot .recipe-slot-icon {
+    width: 28px;
+    height: 28px;
   }
 }
 
+@media (max-width: 380px) {
+  .recipe-slot {
+    width: 32px;
+    height: 32px;
+  }
+  .recipe-slot-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
 
-
-/* ==========================================================================
-   Article Body – CKEditor 5 Content Styles
-   ========================================================================== */
-
+/* --------------------------------------------------------------------------
+   13. Article Body (CKEditor content)
+   -------------------------------------------------------------------------- */
 .article-body {
   display: flex;
   flex-direction: column;
@@ -1904,7 +1650,6 @@ h1, h2, h3, h4 { margin: 0; }
   font-weight: 400;
 }
 
-/* ---------- Paragraphs ---------- */
 .article-body > p,
 .article-body p {
   margin: 0 0 var(--space-md);
@@ -1916,14 +1661,12 @@ h1, h2, h3, h4 { margin: 0; }
   margin-bottom: 0;
 }
 
-/* Lead / first paragraph emphasis (اختیاری) */
 .article-body > p:first-of-type {
   font-size: 17px;
   line-height: 1.75;
   color: var(--color-on-surface);
 }
 
-/* ---------- Headings ---------- */
 .article-body h1,
 .article-body h2,
 .article-body h3,
@@ -1960,7 +1703,6 @@ h1, h2, h3, h4 { margin: 0; }
   gap: 0.5rem;
 }
 
-/* نوار رنگی کنار heading3 (اختیاری – شبیه طراحی فعلی) */
 .article-body h3::before {
   content: "";
   display: inline-block;
@@ -1976,7 +1718,6 @@ h1, h2, h3, h4 { margin: 0; }
   color: var(--color-tertiary-fixed);
 }
 
-/* ---------- Links ---------- */
 .article-body a {
   color: var(--color-tertiary-fixed);
   text-decoration: underline;
@@ -1988,7 +1729,6 @@ h1, h2, h3, h4 { margin: 0; }
   color: var(--color-primary-fixed);
 }
 
-/* ---------- Strong / Em / etc. ---------- */
 .article-body strong,
 .article-body b {
   font-weight: 700;
@@ -2022,11 +1762,10 @@ h1, h2, h3, h4 { margin: 0; }
   vertical-align: super;
 }
 
-/* ---------- Lists ---------- */
 .article-body ul,
 .article-body ol {
   margin: 0 0 var(--space-md);
-  padding-right: 1.5rem; /* RTL */
+  padding-right: 1.5rem;
   padding-left: 0;
 }
 
@@ -2068,7 +1807,6 @@ h1, h2, h3, h4 { margin: 0; }
   margin-bottom: 0.35rem;
 }
 
-/* Todo list (CKEditor) */
 .article-body .todo-list {
   list-style: none;
   padding-right: 0;
@@ -2096,7 +1834,6 @@ h1, h2, h3, h4 { margin: 0; }
   flex-shrink: 0;
 }
 
-/* ---------- Blockquote ---------- */
 .article-body blockquote {
   margin: var(--space-md) 0;
   padding: var(--space-md) var(--space-lg);
@@ -2131,7 +1868,6 @@ h1, h2, h3, h4 { margin: 0; }
   font-weight: 700;
 }
 
-/* ---------- Code ---------- */
 .article-body code {
   font-family: var(--font-label);
   font-size: 0.88em;
@@ -2150,7 +1886,7 @@ h1, h2, h3, h4 { margin: 0; }
   border-radius: 4px;
   overflow-x: auto;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
-  direction: ltr; /* کد معمولاً LTR است */
+  direction: ltr;
   text-align: left;
 }
 
@@ -2163,7 +1899,6 @@ h1, h2, h3, h4 { margin: 0; }
   line-height: 1.55;
 }
 
-/* ---------- Horizontal Rule ---------- */
 .article-body hr {
   border: none;
   height: 1px;
@@ -2177,7 +1912,6 @@ h1, h2, h3, h4 { margin: 0; }
   margin: var(--space-xl) 0;
 }
 
-/* ---------- Images ---------- */
 .article-body img {
   max-width: 100%;
   height: auto;
@@ -2200,7 +1934,6 @@ h1, h2, h3, h4 { margin: 0; }
   font-family: var(--font-label);
 }
 
-/* Image alignment helpers (اگر CKEditor کلاس بده) */
 .article-body .image-style-align-left,
 .article-body .image_resized.image-style-align-left {
   float: left;
@@ -2225,7 +1958,6 @@ h1, h2, h3, h4 { margin: 0; }
   margin-left: auto;
 }
 
-/* ---------- Tables ---------- */
 .article-body table {
   width: 100%;
   border-collapse: collapse;
@@ -2264,7 +1996,6 @@ h1, h2, h3, h4 { margin: 0; }
   background-color: color-mix(in srgb, var(--color-surface-container-high) 50%, transparent);
 }
 
-/* ---------- Alignment (CKEditor) ---------- */
 .article-body .ck-align-left,
 .article-body [style*="text-align: left"] {
   text-align: left;
@@ -2285,7 +2016,6 @@ h1, h2, h3, h4 { margin: 0; }
   text-align: justify;
 }
 
-/* ---------- Media / Embed (اگر استفاده کنی) ---------- */
 .article-body .media {
   margin: var(--space-md) 0;
 }
@@ -2296,14 +2026,12 @@ h1, h2, h3, h4 { margin: 0; }
   border: 1px solid var(--color-surface-container-highest);
 }
 
-/* ---------- Clearfix after floated images ---------- */
 .article-body::after {
   content: "";
   display: table;
   clear: both;
 }
 
-/* ---------- Responsive tweaks ---------- */
 @media (max-width: 767px) {
   .article-body h1 {
     font-size: 26px;
@@ -2324,44 +2052,142 @@ h1, h2, h3, h4 { margin: 0; }
   .article-body td {
     padding: 0.5rem 0.6rem;
   }
-}
-
-.craft-item-icon {
-    width: 32px;
-    height: 32px;
-
-    image-rendering: pixelated;
-    object-fit: contain;
-
-    transition: transform 0.15s ease;
-}
-
-.craft-slot:hover .craft-item-icon {
-    transform: scale(1.25);
-}
-
-.craft-item-link {
+ .item-badges {
     width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    text-decoration: none;
-    color: inherit;
-}
-.craft-item-link .r_link{
-  color: #ffaa00;
-  text-decoration: underline;
-  font-weight: bold;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .item-badge {
+    width: 100%;
+    justify-content: space-between;
+    padding: 7px 10px;
+    min-width: 0;
+    font-size: 11px;
+  }
+
+  .item-badge-value {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .item-badge-label {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 }
 
-.nav-link.active,
-.nav-link[aria-current="page"] {
-  background-color: var(--color-surface-container-highest);
-  color: var(--color-primary-fixed-dim);
-  border-top: 2px solid var(--color-primary-fixed);
-  border-right: 2px solid var(--color-primary-fixed);
-  border-bottom: 2px solid var(--color-surface-container-lowest);
-  border-left: 2px solid var(--color-surface-container-lowest);
+/* --------------------------------------------------------------------------
+   14. Mobile Responsive Improvements
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+
+  .header-inner {
+    height: 4rem;
+    padding-inline: 12px;
+  }
+
+  .header-left {
+    gap: 8px;
+  }
+
+  .logo-badge {
+    padding: 5px 8px;
+  }
+
+  .logo-text {
+    font-size: 15px;
+  }
+
+  .logo-version {
+    display: none;
+  }
+
+  .site-main {
+    padding-top: 4rem;
+  }
+
+  .page-container {
+    padding-inline: 12px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 12px;
+  }
+
+  .item-hero {
+    padding: 14px;
+    margin-bottom: 18px;
+  }
+
+  .item-hero-inner {
+    gap: 14px;
+  }
+
+  .item-slot {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+  }
+
+  .item-slot-inner {
+    width: 38px;
+    height: 38px;
+  }
+
+  .item-english-title {
+    font-size: clamp(17px, 5vw, 22px);
+    line-height: 1.4;
+  }
+
+  .item-persian-name {
+    font-size: 14px;
+  }
+
+  .item-badges {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .item-badge {
+    flex: 1;
+    justify-content: center;
+    padding: 7px;
+    min-width: 0;
+    font-size: 11px;
+  }
+
+  .content-grid {
+    gap: 12px;
+  }
+
+  .article-column {
+    padding: 14px;
+  }
+
+  .article-meta-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .article-meta {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sidebar-card {
+    padding: 12px;
+  }
+
+  .footer-inner {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .item-badge {
+    padding: 5px;
+  }
 }
