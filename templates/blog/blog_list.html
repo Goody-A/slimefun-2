@@ -7,13 +7,13 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="web_standard" name="shell-type">
   <title>آرشیو وبلاگ | اسلایم‌کرفت آکادمی</title>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'style/blog_list.css' %}">
   <link rel="stylesheet" href="{% static 'style/font.css' %}">
   <link rel="icon" href="{% static 'images/icon.png' %}">
 </head>
-<body>
+<body data-api-url="{% url 'blog_api' %}"
+      data-detail-url="{% url 'blog_detail' '__SLUG__' %}">
   <header class="site-header">
     <div class="header-inner">
       <div class="header-left">
@@ -21,7 +21,6 @@
         <div class="logo-badge">
           <span class="logo-dot"></span>
           <span class="logo-text">اسلایم‌ فان</span>
-          <span class="logo-version">SFv4</span>
         </div>
         </a>
         <nav class="main-nav">
@@ -55,15 +54,16 @@
             <div class="search-wrap">
               <div class="search-inner">
                 <span class="material-symbols-outlined">search</span>
-                <form action="" class="search-form">  
+                <form action="" class="search-form" id="search-form">
                   {% if active_tag %}
                     <input type="hidden" name="tag" value="{{active_tag}}">
                   {% endif %}
                   <input class="search-input"
-                         id="article-search" 
-                         placeholder="جستجو..." 
-                         type="text" 
-                         name='q'
+                         id="article-search"
+                         placeholder="جستجو..."
+                         type="text"
+                         name="q"
+                         autocomplete="off"
                          value="{{ q|default:''|escape }}">
                 </form>
               </div>
@@ -71,11 +71,15 @@
           </div>
 
           <!-- Category Tabs -->
-          <div class="category-tabs">
-            <a class="tab-btn {% if not active_tag %} active {% endif %}" href="?{% if q %}q={{q}}&{% endif %}tag=">همه مقالات</a>
+          <div class="category-tabs" id="category-tabs">
+            <a class="tab-btn {% if not active_tag %} active {% endif %}"
+               data-tag=""
+               href="?{% if q %}q={{q}}&{% endif %}tag=">همه مقالات</a>
             {% if tags %}
               {% for tag in tags %}
-                <a class="tab-btn {% if tag.slug == active_tag %}active{% endif %}" href="?{% if q %}q={{q}}&{% endif %}tag={{tag.slug}} ">{{tag.name}}</a>
+                <a class="tab-btn {% if tag.slug == active_tag %}active{% endif %}"
+                   data-tag="{{ tag.slug }}"
+                   href="?{% if q %}q={{q}}&{% endif %}tag={{tag.slug}}">{{tag.name}}</a>
               {% endfor %}
             {% endif %}
           </div>
@@ -86,21 +90,23 @@
       <div class="content-area">
         <div class="content-grid">
           <!-- Articles Column -->
-          <section class="articles-col">
-            <div class="articles-matrix">
-              <!-- Card 1: Reactor -->
+          <section class="articles-col" id="articles-col">
 
+            <!-- Loading Box -->
+            <div class="loading-box" id="loading-box" hidden>
+              <div class="loading-spinner"></div>
+              <p class="loading-text">در حال بارگذاری...</p>
+            </div>
+
+            <!-- Articles Matrix -->
+            <div class="articles-matrix" id="articles-matrix">
               {% for blog in blogs %}
-              {% comment %} <a href="{% url 'blog_detail' blog.slug %}"> {% endcomment %}
-                <article class="article-card hover-error">
+                <a class="article-card hover-error" href="{% url 'blog_detail' blog.slug %}">
                   <div class="card-image">
                     {% if blog.cover %}
                     <div class="card-image-bg" style="background-image: url('{{blog.cover.url}}')"></div>
                     {% endif %}
-                    {% comment %} <span class="card-badge error">s</span> {% endcomment %}
-                    <span class="card-time">
-                      {% comment %} <span class="material-symbols-outlined">schedule</span> ۱۲ دقیقه {% endcomment %}
-                    </span>
+                    <span class="card-time"></span>
                   </div>
                   <div class="card-body">
                     <div class="card-top">
@@ -116,19 +122,19 @@
                       {% endif %}
                     </div>
                     <div class="card-footer">
-                      {% comment %} <span class="card-tag primary">سطح ۴۰+ ژول/ثانیه</span> {% endcomment %}
-                      <a class="card-read" href="{% url 'blog_detail' blog.slug %}">مطالعه <span class="material-symbols-outlined">arrow_back</span></a>
+                      <span class="card-read">
+                        مطالعه <span class="material-symbols-outlined">arrow_back</span>
+                      </span>
                     </div>
                   </div>
-                </article>
-              {% comment %} </a> {% endcomment %}
-                {% empty %}
+                </a>
+              {% empty %}
                 <div class="empty-state">
                   <span class="material-symbols-outlined empty-icon">search_off</span>
                   <h3 class="empty-title">نتیجه‌ای پیدا نشد</h3>
                   <p class="empty-text">
                     {% if q %}
-                      برای «{{ q }}»  مقاله‌ای پیدا نکردیم.
+                      برای «{{ q }}» مقاله‌ای پیدا نکردیم.
                     {% else %}
                       هنوز مقاله‌ای در این دسته منتشر نشده.
                     {% endif %}
@@ -138,34 +144,40 @@
                   {% endif %}
                 </div>
               {% endfor %}
-
             </div>
 
             <!-- Pagination -->
-            {% if blogs.paginator.num_pages > 1 %}
-            <div class="pagination">
-              {% if blogs.has_previous %}
-              <a class="page-btn prev" href="?page={{ blogs.previous_page_number }}{% if q %}&q={{q}}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}">
-                <span class="material-symbols-outlined">chevron_right</span> قبلی
-              </a>
-              {% endif %}
-              {% for num in blogs.paginator.page_range %}
-                {% if num == blogs.number %}
-                  <button class="page-num active">{{num}}</button>
-                  {% elif num > blogs.number|add:"-3" and num < blogs.number|add:"3" %}
-                  <a class="page-num" href="?page={{num}}{% if q %}&q={{q}}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}">{{num}}</a>
+            <div class="pagination" id="pagination">
+              {% if blogs.paginator.num_pages > 1 %}
+                {% if blogs.has_previous %}
+                <a class="page-btn prev"
+                   data-page="{{ blogs.previous_page_number }}"
+                   href="?page={{ blogs.previous_page_number }}{% if q %}&q={{q}}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}">
+                  <span class="material-symbols-outlined">chevron_right</span> قبلی
+                </a>
                 {% endif %}
-              {% endfor %}
-              {% if blogs.has_next %}
-              <a class="page-btn next" href="?page={{ blogs.next_page_number }}{% if q %}&q={{q}}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}">
-                بعدی <span class="material-symbols-outlined">chevron_left</span>
-              </a>
+                {% for num in blogs.paginator.page_range %}
+                  {% if num == blogs.number %}
+                    <button class="page-num active">{{num}}</button>
+                  {% elif num > blogs.number|add:"-3" and num < blogs.number|add:"3" %}
+                    <a class="page-num"
+                       data-page="{{ num }}"
+                       href="?page={{num}}{% if q %}&q={{q}}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}">{{num}}</a>
+                  {% endif %}
+                {% endfor %}
+                {% if blogs.has_next %}
+                <a class="page-btn next"
+                   data-page="{{ blogs.next_page_number }}"
+                   href="?page={{ blogs.next_page_number }}{% if q %}&q={{q}}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}">
+                  بعدی <span class="material-symbols-outlined">chevron_left</span>
+                </a>
+                {% endif %}
               {% endif %}
             </div>
-            {% endif %}
+
           </section>
 
-          <!-- Sidebar (empty widgets as in original) -->
+          <!-- Sidebar -->
           <aside class="sidebar-col"></aside>
         </div>
       </div>
@@ -174,51 +186,13 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-logo">
-            <span class="footer-logo-dot"></span>
-            <span class="footer-logo-text">اسلایم‌ فان</span>
-          </div>
-          <p class="footer-desc">بزرگترین پایگاه آموزشی فارسی‌زبان ماینکرفت و افزونه اسلایم‌فان. راهنمای گام به گام مهندسی، ماشین‌آلات پیشرفته و جادوگری مدرن.</p>
-        </div>
-        <div class="footer-col">
-          <h4>بخش‌های کلیدی</h4>
-          <ul class="footer-links">
-            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
-            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
-            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
-            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>اکستنشن‌ها و ادآن‌ها</h4>
-          <ul class="footer-links">
-            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
-            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
-            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
-            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>ارتباط با جامعه</h4>
-          <p class="footer-community-text">به جمع بیش از ۱,۰۰۰ ماین‌کرفتر اسلایم‌فان ایرانی بپیوندید.</p>
-          <div class="footer-social">
-            <div class="social-btn discord">
-              <span>دیسکورد رسمی جامعه</span>
-              <span class="material-symbols-outlined">forum</span>
-            </div>
-            <div class="social-btn github">
-              <span>گیت‌هاب و مستندات باز</span>
-              <span class="material-symbols-outlined">terminal</span>
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="footer-bottom">
         <p>© ۲۰۲6 آکادمی اسلایم فان ایران. توسعه یافته برای علاقمندان به گیمینگ .</p>
       </div>
     </div>
   </footer>
+
+  <!-- JS -->
+  <script src="{% static 'js/blog_list.js' %}"></script>
 </body>
 </html>
