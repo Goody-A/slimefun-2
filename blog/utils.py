@@ -4,7 +4,7 @@ import re
 def extract_toc_from_html(html_content):
     soup = BeautifulSoup(html_content, 'html.parser')
     toc_items = []
-    headings = soup.find_all(['h2', 'h3'])
+    headings = soup.find_all(['h2'])
     
     for heading in headings:
         text = heading.get_text(strip=True)
