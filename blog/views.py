@@ -1,9 +1,17 @@
 from django.shortcuts import render,get_object_or_404
 from django.core.paginator import Paginator
 from django.db.models import Q ,Count
-from .utils import extract_toc_from_html
-from .models import Blog , Tags ,ItemsUsed
+from django.conf import settings
 from django.http import JsonResponse
+from django.views.decorators.http import require_POST
+from django.views.decorators.csrf import csrf_protect
+from django.db import DatabaseError
+from .utils import extract_toc_from_html
+from .models import Blog , Tags ,ItemsUsed ,Comment
+from .forms import CommentForm
+from datetime import timedelta
+from django.utils import timezone
+from django.contrib.admin.views.decorators import staff_member_required
 
 def blog_list(request):
     blogs = Blog.objects.filter(is_published=True).select_related('author')
@@ -74,12 +82,126 @@ def blog_detail(request,slug):
     ).exclude(id=blog.id).select_related('author').annotate(
         common_tags=Count('tags',filter=Q(tags__in=blog.tags.all()),distinct=True)
         ).order_by('-common_tags')[:3]
+    comments = blog.comments.filter(
+        is_public=True, reply__isnull=True
+    ).prefetch_related('parent_comment').order_by('-created_at')
+    comments_paginator = Paginator(comments, 5)
+    comments_page = comments_paginator.get_page(request.GET.get('cpage'))
     context={
         'blog':blog,
         'body_html': body_html,
         'tags':tags,
         'items':items,
+        'comments': comments_page,
         'toc_items':toc_items,
         'related_blogs':related_blogs,
+        'comments_total': comments.count(),
+        'commnet_enabled':settings.COMMENTS_ENABLED,
     }
     return render(request,'blog/blog_detail.html',context)
+
+
+
+
+from datetime import timedelta
+from django.utils import timezone
+
+@require_POST
+@csrf_protect
+def create_comment(request):
+    if not settings.COMMENTS_ENABLED:
+        return JsonResponse({
+            'success': False,
+            'message': 'ارسال دیدگاه موقتاً غیرفعال است.'
+        }, status=503)
+
+    blog_id = request.POST.get('blog_id')
+
+    if not blog_id or not blog_id.isdigit():
+        return JsonResponse({
+            'success': False,
+            'message': 'شناسه پست نامعتبر است.'
+        }, status=400)
+
+    blog = get_object_or_404(Blog, id=blog_id, is_published=True)
+    form = CommentForm(request.POST)
+
+    if not form.is_valid():
+        return JsonResponse({
+            'success': False,
+            'errors': form.errors
+        }, status=400)
+
+    ip = request.META.get('REMOTE_ADDR')
+
+    recent_comment = Comment.objects.filter(
+        ip_address=ip,
+        created_at__gte=timezone.now() - timedelta(minutes=5)
+    ).exists()
+
+    if recent_comment:
+        return JsonResponse({
+            'success': False,
+            'message': 'هر ۵ دقیقه فقط یک دیدگاه می‌توانید ارسال کنید.'
+        }, status=429)
+
+    try:
+        comment = form.save(commit=False)
+        comment.blog = blog
+        comment.is_public = False
+        comment.ip_address = ip
+        comment.save()
+
+    except DatabaseError:
+        return JsonResponse({
+            'success': False,
+            'message': 'خطا در ذخیره نظر. دوباره تلاش کنید.'
+        }, status=500)
+
+    return JsonResponse({
+        'success': True,
+        'message': 'نظر شما با موفقیت ثبت شد و پس از تأیید منتشر می‌شود.'
+    }, status=201)
+
+
+@require_POST
+@csrf_protect
+@staff_member_required
+def create_reply(request):
+    blog_id = request.POST.get('blog_id')
+    parent_id = request.POST.get('parent_id')
+    body = (request.POST.get('body') or '').strip()
+
+    if not blog_id or not blog_id.isdigit():
+        return JsonResponse({'success': False, 'message': 'شناسه پست نامعتبر است.'}, status=400)
+    if not parent_id or not parent_id.isdigit():
+        return JsonResponse({'success': False, 'message': 'شناسه کامنت والد نامعتبر است.'}, status=400)
+    if len(body) < 2:
+        return JsonResponse({'success': False, 'message': 'متن پاسخ خیلی کوتاه است.'}, status=400)
+
+    blog = get_object_or_404(Blog, id=blog_id, is_published=True)
+    parent = get_object_or_404(Comment, id=parent_id, blog=blog, is_public=True, reply__isnull=True)
+
+    try:
+        reply = Comment.objects.create(
+            blog=blog,
+            name=request.user.get_full_name() or request.user.username,
+            body=body,
+            reply=parent,
+            reply_at=timezone.now(),
+            is_public=True, 
+            ip_address=request.META.get('REMOTE_ADDR'),
+        )
+    except DatabaseError:
+        return JsonResponse({'success': False, 'message': 'خطا در ذخیره پاسخ.'}, status=500)
+
+    return JsonResponse({
+        'success': True,
+        'message': 'پاسخ با موفقیت ثبت و منتشر شد.',
+        'reply': {
+            'id': reply.id,
+            'name': reply.name,
+            'body': reply.body,
+            'created_at': reply.reply_at.strftime('%Y-%m-%d'),
+        }
+    }, status=201)

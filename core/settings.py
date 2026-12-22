@@ -237,3 +237,5 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+COMMENTS_ENABLED = os.getenv('COMMENTS_ENABLED','False').lower() == 'true'

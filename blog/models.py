@@ -33,3 +33,12 @@ class ItemsUsed(models.Model):
     class Meta:
         unique_together = ('blog','item')        
     
+class Comment(models.Model):
+    blog  = models.ForeignKey(Blog,on_delete=models.CASCADE,related_name='comments')
+    ip_address = models.GenericIPAddressField(null=True,blank=True,db_index=True)
+    name = models.CharField(max_length=255)
+    body = models.TextField()
+    reply = models.ForeignKey('self',null=True,blank=True,on_delete=models.CASCADE,related_name='parent_comment')
+    reply_at = models.DateTimeField(null=True,blank=True)
+    is_public = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)

@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="web_standard" name="shell-type">
-  <title>راهنمای جامع اتوماسیون کارگو | اسلایم‌کرفت آکادمی</title>
+  <title>{{blog.title}}</title>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static "style/blog_detail_style.css" %}">
   <link rel="stylesheet" href="{% static "style/font.css" %}">
@@ -28,19 +28,14 @@
       </div>
 
       <div class="header-right">
-        <!-- دسکتاپ: اینپوت مستقیم -->
         <div class="search-box">
           <span class="material-symbols-outlined search-icon">search</span>
           <input class="search-input" placeholder="جستجو وبلاگ..." type="text">
           <span class="search-hotkey">TAB</span>
         </div>
-
-        <!-- موبایل: دکمه جستجو -->
         <button class="search-toggle" type="button" aria-label="جستجو">
           <span class="material-symbols-outlined">search</span>
         </button>
-
-        <!-- دکمه وبلاگ در موبایل -->
         <a class="mobile-blog-btn" href="{% url 'blog_list' %}">
           <span class="material-symbols-outlined">article</span>
           <span>وبلاگ</span>
@@ -48,7 +43,6 @@
       </div>
     </div>
 
-    <!-- اینپوت جستجوی موبایل -->
     <div class="mobile-search" id="mobileSearch">
       <div class="mobile-search-inner">
         <span class="material-symbols-outlined search-icon">search</span>
@@ -101,21 +95,17 @@
 
         <!-- Main Content Layout -->
         <div class="content-grid">
-          <!-- Primary Article Column -->
           <article class="article-col">
-            <!-- Hero Featured Visual -->
             {% if blog.cover %}
             <div class="hero-visual">
               <img alt="{{blog.title}}" src="{{blog.cover.url}}">
               <div class="hero-caption">
-                {% if blog.excerpt %}
-                  <p>{{blog.excerpt}}</p>
-                {% endif %}
+                {% if blog.excerpt %}<p>{{blog.excerpt}}</p>{% endif %}
               </div>
             </div>
             {% endif %}
 
-            <!-- ✅ TOC موبایل/تبلت — زیر عکس اصلی و sticky -->
+            <!-- TOC موبایل -->
             <div class="sidebar-card toc-mobile-only">
               <div class="sidebar-card-header">
                 <span>فهرست سرفصل‌های مقاله</span>
@@ -133,12 +123,8 @@
               </nav>
             </div>
 
-            <!-- Article Body -->
-            <div class="ck-content">
-              {{ body_html|safe }}
-            </div>
+            <div class="ck-content">{{ body_html|safe }}</div>
 
-            <!-- Tags -->
             {% if tags %}
             <section class="tags-section">
               <div class="tags-label">
@@ -154,9 +140,7 @@
             {% endif %}
           </article>
 
-          <!-- Sticky Sidebar -->
           <aside class="sidebar-col">
-            <!-- Recipe Requirements -->
             {% if items %}
             <div class="sidebar-card">
               <div class="sidebar-card-header-bordered">
@@ -189,7 +173,6 @@
             </div>
             {% endif %}
 
-            <!-- ✅ TOC دسکتاپ — فقط ≥1024 نمایش داده می‌شه -->
             <div class="sidebar-card toc-desktop-only">
               <div class="sidebar-card-header">
                 <span>فهرست سرفصل‌های مقاله</span>
@@ -207,7 +190,6 @@
               </nav>
             </div>
 
-            <!-- Community Helper -->
             <div class="helper-card">
               <div class="helper-header">
                 <span class="material-symbols-outlined">help_center</span>
@@ -225,7 +207,6 @@
         </div>
 
         {% if related_blogs %}
-        <!-- Related Articles -->
         <section class="related-section">
           <div class="related-header">
             <div class="related-header-left">
@@ -266,88 +247,204 @@
           </div>
         </section>
         {% endif %}
+
+        <!-- ==================== بخش نظرات ==================== -->
+        <section class="comments-section" id="comments">
+          <div class="comments-header">
+            <div class="comments-header-left">
+              <span class="dot"></span>
+              <h2>دیدگاه‌ها و پرسش‌ها</h2>
+            </div>
+            <span class="comments-count">{{ comments_total }} دیدگاه</span>
+          </div>
+
+          <!-- فرم ثبت نظر (همه کاربران) -->
+          <div class="comment-form-card">
+            <div class="comment-form-card-header">
+              <span class="material-symbols-outlined">edit_note</span>
+              <span>دیدگاه خود را بنویسید</span>
+            </div>
+            <form class="comment-form" id="commentForm" novalidate>
+              {% csrf_token %}
+              <input type="hidden" name="blog_id" value="{{ blog.id }}">
+              <div class="form-row">
+                <label class="form-label" for="commentName">نام شما</label>
+                <input class="form-input" id="commentName" name="name" type="text" placeholder="مثلاً: علی_اسلایم" maxlength="255" required>
+              </div>
+              <div class="form-row">
+                <label class="form-label" for="commentBody">متن دیدگاه</label>
+                <textarea class="form-textarea" id="commentBody" name="body" rows="4" placeholder="سؤال یا تجربه‌ات رو بنویس..." required></textarea>
+              </div>
+              <button class="comment-submit" type="submit">
+                <span class="material-symbols-outlined">send</span>
+                <span>ارسال دیدگاه</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- لیست نظرات -->
+          <div class="comments-list">
+            {% for comment in comments %}
+            <article class="comment-card" data-comment-id="{{ comment.id }}">
+              <div class="comment-card-top">
+                <div class="comment-avatar">
+                  <span class="material-symbols-outlined">person</span>
+                </div>
+                <div class="comment-meta">
+                  <span class="comment-author">{{ comment.name }}</span>
+                  <span class="comment-date">{{ comment.created_at|jalali }}</span>
+                </div>
+                {% if user.is_superuser %}
+                <button class="comment-reply-btn" type="button" data-reply-id="{{ comment.id }}" title="پاسخ به این دیدگاه" aria-label="پاسخ">
+                  <span class="material-symbols-outlined">reply</span>
+                  <span>پاسخ</span>
+                </button>
+                {% endif %}
+              </div>
+
+              <div class="comment-body-wrap">
+                <p class="comment-body" data-full-text="{{ comment.body }}">{{ comment.body|linebreaksbr }}</p>
+                <button class="comment-more-btn" type="button" hidden>نمایش بیشتر</button>
+              </div>
+
+              {% if comment.parent_comment.all %}
+              <div class="comment-replies">
+                {% for reply in comment.parent_comment.all %}
+                  {% if reply.is_public %}
+                  <div class="comment-reply">
+                    <div class="comment-reply-header">
+                      <span class="material-symbols-outlined">reply</span>
+                      <span class="comment-author">{{ reply.name }}</span>
+                      <span class="comment-date">{{ reply.created_at|jalali }}</span>
+                    </div>
+                    <div class="comment-body-wrap">
+                      <p class="comment-body" data-full-text="{{ reply.body }}">{{ reply.body|linebreaksbr }}</p>
+                      <button class="comment-more-btn" type="button" hidden>نمایش بیشتر</button>
+                    </div>
+                  </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+              {% endif %}
+
+              {% if user.is_superuser %}
+              <div class="reply-form-wrap" id="replyForm-{{ comment.id }}" hidden>
+                <form class="reply-form" data-reply-id="{{ comment.id }}">
+                  <div class="reply-form-header">
+                    <span class="material-symbols-outlined">reply</span>
+                    <span>پاسخ به <strong>{{ comment.name }}</strong></span>
+                    <button class="reply-form-close" type="button" aria-label="بستن">
+                      <span class="material-symbols-outlined">close</span>
+                    </button>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-label" for="replyBody-{{ comment.id }}">پاسخ شما</label>
+                    <textarea
+                      class="form-textarea reply-textarea"
+                      id="replyBody-{{ comment.id }}"
+                      name="body"
+                      rows="1"
+                      placeholder="پاسخ..."
+                      required
+                    ></textarea>
+                  </div>
+                  <button class="comment-submit" type="submit">
+                    <span class="material-symbols-outlined">send</span>
+                    <span>ارسال پاسخ</span>
+                  </button>
+                </form>
+              </div>
+              {% endif %}
+            </article>
+            {% empty %}
+            <div class="comments-empty">
+              <span class="material-symbols-outlined">forum</span>
+              <p>هنوز دیدگاهی ثبت نشده — اولین نفر باش!</p>
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- صفحه‌بندی -->
+          {% if comments.paginator.num_pages > 1 %}
+          <nav class="comments-pagination" aria-label="صفحه‌بندی دیدگاه‌ها">
+            {% if comments.has_previous %}
+              <a class="page-btn" href="?cpage={{ comments.previous_page_number }}#comments" aria-label="صفحه قبل">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </a>
+            {% else %}
+              <span class="page-btn disabled"><span class="material-symbols-outlined">chevron_right</span></span>
+            {% endif %}
+
+            <div class="page-numbers">
+              {% for num in comments.paginator.page_range %}
+                {% if num == comments.number %}
+                  <span class="page-num active">{{ num }}</span>
+                {% elif num == 1 or num == comments.paginator.num_pages or num >= comments.number|add:"-1" and num <= comments.number|add:"1" %}
+                  <a class="page-num" href="?cpage={{ num }}#comments">{{ num }}</a>
+                {% elif num == comments.number|add:"-2" or num == comments.number|add:"2" %}
+                  <span class="page-dots">…</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            {% if comments.has_next %}
+              <a class="page-btn" href="?cpage={{ comments.next_page_number }}#comments" aria-label="صفحه بعد">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </a>
+            {% else %}
+              <span class="page-btn disabled"><span class="material-symbols-outlined">chevron_left</span></span>
+            {% endif %}
+          </nav>
+          {% endif %}
+        </section>
+
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      {% comment %} <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-logo">
-            <span class="footer-logo-dot"></span>
-            <span class="footer-logo-text">اسلایم‌ فان</span>
-          </div>
-          <p class="footer-desc">بزرگترین پایگاه آموزشی فارسی‌زبان ماینکرفت و افزونه اسلایم‌فان. راهنمای گام به گام مهندسی، ماشین‌آلات پیشرفته و جادوگری مدرن.</p>
-        </div>
-        <div class="footer-col">
-          <h4>بخش‌های کلیدی</h4>
-          <ul class="footer-links">
-            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
-            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
-            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
-            <li><a data-path="slimefun-guide" href="#"><span class="footer-link-dot"></span>-----------------</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>اکستنشن‌ها و ادآن‌ها</h4>
-          <ul class="footer-links">
-            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
-            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
-            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
-            <li><a href="#"><span class="footer-link-dot tertiary"></span>-----------------</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>ارتباط با جامعه</h4>
-          <p class="footer-community-text">به جمع بیش از ۱,۰۰۰ ماین‌کرفتر اسلایم‌فان ایرانی بپیوندید.</p>
-          <div class="footer-social">
-            <div class="social-btn discord">
-              <span>دیسکورد رسمی جامعه</span>
-              <span class="material-symbols-outlined">forum</span>
-            </div>
-            <div class="social-btn github">
-              <span>گیت‌هاب و مستندات باز</span>
-              <span class="material-symbols-outlined">terminal</span>
-            </div>
-          </div>
-        </div>
-      </div> {% endcomment %}
       <div class="footer-bottom">
         <p>© ۲۰۲6 آکادمی اسلایم فان ایران. توسعه یافته برای علاقمندان به گیمینگ .</p>
       </div>
     </div>
   </footer>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const searchInput = document.querySelector('.search-input');
-      if (!searchInput) return;
+  <div class="toast-popup" id="toastPopup" role="alert" aria-live="polite">
+    <span class="toast-icon material-symbols-outlined" id="toastIcon">check_circle</span>
+    <span class="toast-text" id="toastText"></span>
+  </div>
 
-      searchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          const q = searchInput.value.trim();
-          if (q.length === 0) return;
-          window.location.href = `/blog/?q=${encodeURIComponent(q)}`;
-        }
-      });
-    });  
+  <script>
+    // ========== توست ==========
+    const toastPopup = document.getElementById('toastPopup');
+    const toastIcon = document.getElementById('toastIcon');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      if (!toastPopup) return;
+      clearTimeout(toastTimer);
+      toastText.textContent = message;
+      toastIcon.textContent = isError ? 'error' : 'check_circle';
+      toastPopup.classList.toggle('error', isError);
+      toastPopup.classList.add('show');
+      toastTimer = setTimeout(() => toastPopup.classList.remove('show'), 4000);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      // جستجوی دسکتاپ
-      const searchInput = document.querySelector('.search-input');
+      // ========== جستجوی دسکتاپ ==========
+      const searchInput = document.querySelector('.search-box .search-input');
       if (searchInput) {
         searchInput.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
             const q = searchInput.value.trim();
-            if (q.length === 0) return;
-            window.location.href = `/blog/?q=${encodeURIComponent(q)}`;
+            if (q) window.location.href = `/blog/?q=${encodeURIComponent(q)}`;
           }
         });
       }
 
-      // جستجوی موبایل
+      // ========== جستجوی موبایل ==========
       const toggleBtn = document.querySelector('.search-toggle');
       const mobileSearch = document.getElementById('mobileSearch');
       const closeBtn = document.querySelector('.mobile-search-close');
@@ -361,24 +458,167 @@
           }
         });
       }
-
-      if (closeBtn && mobileSearch) {
-        closeBtn.addEventListener('click', () => {
-          mobileSearch.classList.remove('open');
-        });
-      }
-
+      if (closeBtn && mobileSearch) closeBtn.addEventListener('click', () => mobileSearch.classList.remove('open'));
       if (mobileInput) {
         mobileInput.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
             const q = mobileInput.value.trim();
-            if (q.length === 0) return;
-            window.location.href = `/blog/?q=${encodeURIComponent(q)}`;
+            if (q) window.location.href = `/blog/?q=${encodeURIComponent(q)}`;
           }
         });
       }
+
+      // ========== نمایش بیشتر — فقط کامنت‌های بلند (بر اساس کاراکتر) ==========
+      const COMMENT_CHAR_LIMIT = 280;
+
+      document.querySelectorAll('.comment-body-wrap').forEach(wrap => {
+        const body = wrap.querySelector('.comment-body');
+        const btn = wrap.querySelector('.comment-more-btn');
+        if (!body || !btn) return;
+
+        const rawText = (body.dataset.fullText || body.textContent || '').trim();
+
+        if (rawText.length > COMMENT_CHAR_LIMIT) {
+          body.classList.add('is-collapsed');
+          btn.hidden = false;
+          btn.textContent = 'نمایش بیشتر';
+        } else {
+          body.classList.remove('is-collapsed');
+          btn.hidden = true;
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.comment-more-btn');
+        if (!btn) return;
+        const wrap = btn.closest('.comment-body-wrap');
+        const body = wrap.querySelector('.comment-body');
+        if (!body) return;
+        if (body.classList.contains('is-collapsed')) {
+          body.classList.remove('is-collapsed');
+          btn.textContent = 'نمایش کمتر';
+        } else {
+          body.classList.add('is-collapsed');
+          btn.textContent = 'نمایش بیشتر';
+        }
+      });
+
+      // ========== auto-grow textarea ریپلای ==========
+      document.addEventListener('input', (e) => {
+        const ta = e.target.closest('.reply-textarea');
+        if (!ta) return;
+        ta.style.height = 'auto';
+        ta.style.height = Math.min(ta.scrollHeight, 200) + 'px';
+      });
+
+      // ========== ارسال فرم کامنت اصلی ==========
+      const commentForm = document.getElementById('commentForm');
+      if (commentForm) {
+        commentForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const submitBtn = commentForm.querySelector('.comment-submit');
+          const name = commentForm.querySelector('#commentName').value.trim();
+          const body = commentForm.querySelector('#commentBody').value.trim();
+          if (name.length < 2) return showToast('نام باید حداقل ۲ کاراکتر باشد.', true);
+          if (body.length < 5) return showToast('متن دیدگاه باید حداقل ۵ کاراکتر باشد.', true);
+          submitBtn.disabled = true;
+          try {
+            const fd = new FormData(commentForm);
+            const res = await fetch("{% url 'create_comment' %}", {
+              method: 'POST',
+              headers: { 'X-CSRFToken': fd.get('csrfmiddlewaretoken') },
+              body: fd,
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              showToast(data.message || 'دیدگاه شما با موفقیت ثبت شد.');
+              commentForm.reset();
+            } else {
+              let errMsg = data.message || 'خطا در ثبت دیدگاه.';
+              if (data.errors) {
+                const k = Object.keys(data.errors)[0];
+                const arr = data.errors[k];
+                if (Array.isArray(arr) && arr.length) errMsg = arr[0];
+              }
+              showToast(errMsg, true);
+            }
+          } catch (err) {
+            showToast('خطای شبکه. لطفاً دوباره تلاش کنید.', true);
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+      }
+
+      // ========== باز/بستن فرم ریپلای (فقط سوپر یوزر) ==========
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.comment-reply-btn');
+        if (!btn) return;
+        const replyId = btn.dataset.replyId;
+        const formWrap = document.getElementById('replyForm-' + replyId);
+        if (!formWrap) return;
+        const isOpen = !formWrap.hidden;
+        document.querySelectorAll('.reply-form-wrap').forEach(w => { w.hidden = true; });
+        if (!isOpen) {
+          formWrap.hidden = false;
+          setTimeout(() => {
+            formWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const ta = formWrap.querySelector('textarea[name="body"]');
+            if (ta) ta.focus();
+          }, 50);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const closeBtn = e.target.closest('.reply-form-close');
+        if (!closeBtn) return;
+        const formWrap = closeBtn.closest('.reply-form-wrap');
+        if (formWrap) formWrap.hidden = true;
+      });
+
+      // ========== ارسال فرم ریپلای (فقط سوپر یوزر) ==========
+      document.addEventListener('submit', async (e) => {
+        const form = e.target.closest('.reply-form');
+        if (!form) return;
+        e.preventDefault();
+        const replyId = form.dataset.replyId;
+        const submitBtn = form.querySelector('.comment-submit');
+        const body = form.querySelector('textarea[name="body"]').value.trim();
+
+        if (body.length < 2) return showToast('متن پاسخ خیلی کوتاه است.', true);
+
+        submitBtn.disabled = true;
+        try {
+          const csrf = document.querySelector('#commentForm [name="csrfmiddlewaretoken"]').value;
+          const blogId = document.querySelector('#commentForm [name="blog_id"]').value;
+          const fd = new FormData();
+          fd.append('csrfmiddlewaretoken', csrf);
+          fd.append('blog_id', blogId);
+          fd.append('parent_id', replyId);
+          fd.append('body', body);
+
+          const res = await fetch("{% url 'create_reply' %}", {
+            method: 'POST',
+            headers: { 'X-CSRFToken': csrf },
+            body: fd,
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            showToast(data.message || 'پاسخ با موفقیت ثبت شد.');
+            form.reset();
+            form.closest('.reply-form-wrap').hidden = true;
+            setTimeout(() => window.location.reload(), 800);
+          } else {
+            showToast(data.message || 'خطا در ثبت پاسخ.', true);
+          }
+        } catch (err) {
+          showToast('خطای شبکه. لطفاً دوباره تلاش کنید.', true);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
     });
-    </script>
+  </script>
 </body>
 </html>
