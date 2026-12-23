@@ -132,7 +132,7 @@ def create_comment(request):
             'errors': form.errors
         }, status=400)
 
-    ip = request.META.get('REMOTE_ADDR')
+    ip = request.META.get('HTTP_X_REAL_IP')
 
     recent_comment = Comment.objects.filter(
         ip_address=ip,

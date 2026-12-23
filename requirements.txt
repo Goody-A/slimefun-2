@@ -4,3 +4,4 @@ django-ckeditor-5
 django-import-export
 django-debug-toolbar
 jdatetime
+beautifulsoup4
