@@ -26,6 +26,8 @@ class Blog(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     def __str__(self):
         return self.title
+    class Meta:
+        ordering = ['-created_at']
 
 class ItemsUsed(models.Model):
     blog  = models.ForeignKey(Blog,on_delete=models.CASCADE,related_name='items_used')

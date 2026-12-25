@@ -9,7 +9,9 @@ class TagsAdmin(admin.ModelAdmin):
     pass
 @admin.register(ItemsUsed)
 class ItemsUsedAdmin(admin.ModelAdmin):
-    pass
+    list_display = ['blog','item','count','order']
+    list_filter = ['blog']
+    autocomplete_fields = ['item']
 
 @admin.action(description='تایید کامنت')
 def approved_comment(modeladmin, request, queryset):
