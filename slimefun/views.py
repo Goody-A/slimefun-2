@@ -6,7 +6,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.db import transaction
 from django.db.models import Q
 from .models import Category, Item, ItemEnchantment, CraftingRecipe ,RecipeIngredient
-from blog.models import Blog
+from blog.models import Blog , Comment
 import json
 
 
@@ -22,13 +22,14 @@ def index(request):
         .prefetch_related('tags')
         .order_by('-created_at')[:4]
     )
-
+    comments = Comment.objects.filter(is_public=False).count()
     context = {
         'categories': categories,
         'category_count': category_count,
         'crafting_recipe_count': crafting_recipe_count,
         'latest_blogs': latest_blogs,
-        'item_count':item_count
+        'item_count':item_count,
+        'comments':comments
     }
     return render(request, 'slimefun/index.html', context)
 

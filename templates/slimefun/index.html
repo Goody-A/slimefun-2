@@ -42,6 +42,7 @@
     <div class="header-right">
       {% if user.is_superuser %}
         <a href="{% url 'recipe_builder' %}">recipe_builder</a>
+        <a href="{% url 'comment_manage' %}">{{comments}}c</a>
       {% endif %}
 
       <!-- دسکتاپ: اینپوت مستقیم -->

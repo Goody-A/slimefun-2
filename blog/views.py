@@ -7,7 +7,7 @@ from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_protect
 from django.db import DatabaseError
 from .utils import extract_toc_from_html
-from .models import Blog , Tags ,ItemsUsed ,Comment
+from .models import Blog , Tags ,ItemsUsed ,Comment , BlockedIP
 from .forms import CommentForm
 from datetime import timedelta
 from django.utils import timezone
@@ -101,11 +101,6 @@ def blog_detail(request,slug):
     return render(request,'blog/blog_detail.html',context)
 
 
-
-
-from datetime import timedelta
-from django.utils import timezone
-
 @require_POST
 @csrf_protect
 def create_comment(request):
@@ -115,6 +110,13 @@ def create_comment(request):
             'message': 'ارسال دیدگاه موقتاً غیرفعال است.'
         }, status=503)
 
+    ip = request.META.get('HTTP_X_REAL_IP')
+    if BlockedIP.is_blocked(ip):
+        return JsonResponse({
+            'success': False,
+            'message': 'شما از ارسال دیدگاه مسدود شده‌اید.'
+        }, status=403)
+    
     blog_id = request.POST.get('blog_id')
 
     if not blog_id or not blog_id.isdigit():
@@ -132,7 +134,6 @@ def create_comment(request):
             'errors': form.errors
         }, status=400)
 
-    ip = request.META.get('HTTP_X_REAL_IP')
 
     recent_comment = Comment.objects.filter(
         ip_address=ip,
@@ -205,3 +206,149 @@ def create_reply(request):
             'created_at': reply.reply_at.strftime('%Y-%m-%d'),
         }
     }, status=201)
+
+@staff_member_required
+def comment_manage(request):
+    status = request.GET.get('status', 'pending')
+    q = request.GET.get('q', '').strip()
+    blog_id = request.GET.get('blog')
+
+    base = Comment.objects.filter(reply__isnull=True)
+
+    stats = base.aggregate(
+        total=Count('id'),
+        public=Count('id', filter=Q(is_public=True)),
+        pending=Count('id', filter=Q(is_public=False)),
+    )
+
+    comments = (
+        Comment.objects
+        .select_related('blog', 'reply')
+        .prefetch_related('parent_comment')  
+        .order_by('-created_at')
+    )
+
+    if status == 'pending':
+        comments = comments.filter(is_public=False, reply__isnull=True)
+    elif status == 'public':
+        comments = comments.filter(is_public=True, reply__isnull=True)
+
+    if q:
+        comments = comments.filter(
+            Q(name__icontains=q) | Q(body__icontains=q) | Q(blog__title__icontains=q)
+        )
+
+    if blog_id and blog_id.isdigit():
+        comments = comments.filter(blog_id=blog_id)
+
+    paginator = Paginator(comments, 10)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
+    context = {
+        'comments': page_obj,
+        'status': status,
+        'q': q,
+        'blogs': Blog.objects.all().only('id', 'title'),
+        'selected_blog': blog_id,
+        'blocked_ips': BlockedIP.objects.filter(is_active=True)[:50],
+        'pending_count': stats['pending'],
+        'total_count': stats['total'],
+        'public_count': stats['public'],
+    }
+    return render(request, 'blog/comment_manage.html', context)
+
+
+@staff_member_required
+@require_POST
+def comment_approve(request, comment_id):
+    comment = get_object_or_404(Comment, id=comment_id)
+    comment.is_public = True
+    comment.save(update_fields=['is_public'])
+    return JsonResponse({'success': True, 'message': 'کامنت تایید شد.'})
+
+
+@staff_member_required
+@require_POST
+def comment_reject(request, comment_id):
+    comment = get_object_or_404(Comment, id=comment_id)
+    comment.is_public = False
+    comment.save(update_fields=['is_public'])
+    return JsonResponse({'success': True, 'message': 'کامنت رد شد.'})
+
+
+@staff_member_required
+@require_POST
+def comment_delete(request, comment_id):
+    comment = get_object_or_404(Comment, id=comment_id)
+    comment.delete()
+    return JsonResponse({'success': True, 'message': 'کامنت حذف شد.'})
+
+
+@staff_member_required
+@require_POST
+def comment_reply(request, comment_id):
+    """پاسخ ادمین به کامنت"""
+    parent = get_object_or_404(Comment, id=comment_id, is_public=True, reply__isnull=True)
+    body = (request.POST.get('body') or '').strip()
+    if len(body) < 2:
+        return JsonResponse({'success': False, 'message': 'متن پاسخ خیلی کوتاه است.'}, status=400)
+
+    reply = Comment.objects.create(
+        blog=parent.blog,
+        name=request.user.get_full_name() or request.user.username,
+        body=body,
+        reply=parent,
+        reply_at=timezone.now(),
+        is_public=True,
+        ip_address=request.META.get('REMOTE_ADDR'),
+    )
+    return JsonResponse({
+        'success': True,
+        'message': 'پاسخ ثبت شد.',
+        'reply': {
+            'id': reply.id,
+            'name': reply.name,
+            'body': reply.body,
+            'created_at': reply.reply_at.strftime('%Y-%m-%d'),
+        }
+    })
+
+
+@staff_member_required
+@require_POST
+def block_ip(request):
+    ip = (request.POST.get('ip') or '').strip()
+    reason = (request.POST.get('reason') or '').strip()
+    days = request.POST.get('days')
+
+    if not ip:
+        return JsonResponse({'success': False, 'message': 'IP نامعتبر است.'}, status=400)
+
+    expires_at = None
+    if days and days.isdigit() and int(days) > 0:
+        expires_at = timezone.now() + timedelta(days=int(days))
+
+    obj, created = BlockedIP.objects.update_or_create(
+        ip_address=ip,
+        defaults={
+            'reason': reason,
+            'expires_at': expires_at,
+            'is_active': True,
+        }
+    )
+    return JsonResponse({
+        'success': True,
+        'message': 'IP با موفقیت مسدود شد.' if created else 'IP به‌روزرسانی شد.'
+    })
+
+
+@staff_member_required
+@require_POST
+def unblock_ip(request):
+    ip = (request.POST.get('ip') or '').strip()
+    if not ip:
+        return JsonResponse({'success': False, 'message': 'IP نامعتبر است.'}, status=400)
+    updated = BlockedIP.objects.filter(ip_address=ip, is_active=True).update(is_active=False)
+    if not updated:
+        return JsonResponse({'success': False, 'message': 'IP پیدا نشد.'}, status=404)
+    return JsonResponse({'success': True, 'message': 'IP از بلاک خارج شد.'})
